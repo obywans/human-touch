@@ -293,6 +293,8 @@ The checker verifies the claims and facts it was told to look for. It does not r
 
 ## Credits
 
+HumanTouch is written by Obywans and Leonardo.
+
 The Audit mode incorporates and adapts detection tables and rules from **Watermarks Remover** by **Guillaume Meyer** and contributors, MIT licence: https://github.com/guillaumemeyer/watermarks-remover. HumanTouch is not the author of that work; it adapts the detection part so that one plugin covers writing, cleaning, metadata and audit. The full notice and the list of what was taken, changed and left out are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Repository layout
