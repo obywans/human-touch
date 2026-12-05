@@ -2,6 +2,18 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.3.6 (2026-12-05)
+
+### Changed
+- The vocabulary list in `SKILL.md` follows the current Wikipedia page "Signs of AI writing". New words: "align with", "intricate/intricacies", "meticulous", "valuable".
+- New rule: copulative avoidance. Write "is" or "has" in place of "serves as", "stands as", "marks", "represents", "features" or "offers" when "is" or "has" is plain and true.
+- New rule: puffed-up significance ("marking a pivotal moment", "represents a shift", "reflects broader"). Cut the phrase when no concrete claim stands behind it.
+- New rule: source-focused filler ("featured in", "documented in"). Keep any citation the author gave.
+- New note: perfect grammar, mixed registers and plain prose are not signs of AI. Do not roughen clean text.
+
+### Notes
+- Only `SKILL.md` and the version numbers change. The scripts, the MCP server and the portable prompts in `adapters/` do not change.
+
 ## 3.3.5 (2026-11-28)
 
 ### Fixed
