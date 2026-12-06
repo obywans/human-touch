@@ -2,6 +2,15 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.3.7 (2026-12-06)
+
+### Changed
+- Three new rules in `SKILL.md`, from the current Wikipedia page "Signs of AI writing": vague connection ("associated with", "connected to"), reversed contrast ("Y rather than X"), and outline-like endings about challenges and future outlook.
+- New note: Grok output adds "causal", "empirical" and "correlate", and still overuses "underscore".
+
+### Notes
+- Only `SKILL.md` and the version numbers change. The scripts, the MCP server and the portable prompts in `adapters/` do not change.
+
 ## 3.3.6 (2026-12-05)
 
 ### Changed
