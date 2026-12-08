@@ -9,8 +9,8 @@ HumanTouch is a set of writing instructions you can run in any AI assistant — 
 In the skill form, three further, separate operations run local scripts (see "Technical modes: Clean, Metadata and Audit"):
 
 - **Clean**: finds and removes invisible or anomalous Unicode (zero-width characters, odd spaces, direction marks, hidden tag characters, control characters) in text and in TXT, Markdown, HTML and DOCX files, and extracts and cleans the text of PDFs. It never changes wording and always reports what it changed.
-- **Metadata**: shows what a file reveals (EXIF, XMP, IPTC, Office properties, PDF info, HTML meta, EPUB, MP3 and MP4/M4A tags) and explains it. It removes metadata only with your explicit consent, from JPEG, PNG, Office, PDF, HTML, EPUB, MP3 and MP4/M4A files. C2PA content credentials and digital signatures are preserved by default; with the explicit `--remove-provenance` option (JPEG and PNG, dry run first) the credentials can be removed from a new copy.
-- **Audit**: report-only detection of hidden watermark carriers in text and files (variation selectors, combining joiners, noncharacters, reserved and private-use code points, deprecated format controls, look-alike letters inside Latin words, plus everything Clean finds) and of provenance markers (C2PA, signatures) by presence. It changes nothing (Clean then removes the stray invisible ones it flagged) and says plainly what it cannot see: statistical watermarks in word choice need the provider's secret key and cannot be confirmed or ruled out locally.
+- **Metadata**: shows what a file reveals (EXIF, XMP, IPTC, Office and OpenDocument properties, PDF info, HTML meta, SVG, EPUB, MP3, MP4/M4A and AVIF/HEIC) and explains it. It also lists names of AI tools in software and generator fields, generation records and AI labels (IPTC DigitalSourceType). Each one is a claim made inside the file, not proof of AI authorship. It removes metadata only with your explicit consent, from JPEG, PNG, Office, PDF, HTML, EPUB, MP3 and MP4/M4A files. C2PA content credentials and digital signatures are preserved by default; with the explicit `--remove-provenance` option (JPEG and PNG, dry run first) the credentials can be removed from a new copy.
+- **Audit**: report-only detection of hidden watermark carriers in text and files (variation selectors, combining joiners, noncharacters, reserved and private-use code points, deprecated format controls, look-alike letters inside Latin words, plus everything Clean finds) and of provenance markers (C2PA, signatures) by presence, and of AI-tool names and AI labels (from about 50 tools, such as ChatGPT, Claude, Gemini, Midjourney and Stable Diffusion). It changes nothing (Clean then removes the stray invisible ones it flagged) and says plainly what it cannot see: statistical watermarks in word choice need the provider's secret key and cannot be confirmed or ruled out locally.
 
 **What it is for:** better writing. Clearer, more specific, more varied text in the register you need.
 
@@ -27,7 +27,7 @@ The ChatGPT/Codex portable plugin format is documented by [OpenAI](https://devel
 
 **Local means local only when you use a model running on your device.** The same prompt can be used in ChatGPT, Codex, or Gemini, but those services process your conversation according to their own cloud settings. This package does not make those services local.
 
-This package is version `3.3.7`.
+This package is version `3.4.0`.
 
 ## Install
 
@@ -206,6 +206,9 @@ python3 scripts/metadata_inspect.py strip photo.jpg --only exif,xmp --confirm # 
 | MP3 | no | ID3v2 frames, ID3v1 tag | id3v2, id3v1 (the audio frames stay the same) |
 | MP4, M4A, MOV | no | `udta`, `ilst`, `moov/meta`, `uuid` atoms, C2PA atom | udta (the atom becomes `free`; sizes and offsets stay the same) |
 | WebP | no | EXIF, XMP, C2PA marker | no |
+| AVIF, HEIC | no | XMP packet, EXIF header and C2PA marker (marker search only) | no |
+| SVG | no | generator comments, Inkscape version, Dublin Core fields, XMP | no |
+| ODT, ODS, ODP, ODG | no | `meta.xml` fields, user-defined properties, signature parts | no |
 | Anything else | refused | marker search only (proves nothing about absence) | no |
 
 **Rules the scripts enforce.** The original is never modified or overwritten, and an existing output file is never replaced. `strip` is a dry run unless `--confirm` is given. C2PA content credentials and digital signatures are only detected, never validated and never removed; a file that has them is not stripped unless you add `--break-provenance`, and even then the credentials stay in the file and simply stop validating. This is for legitimate cleaning and privacy, not for disguising where content came from, and it says nothing about AI detectors.
@@ -295,7 +298,9 @@ The checker verifies the claims and facts it was told to look for. It does not r
 
 HumanTouch is written by Obywans and Leonardo.
 
-The Audit mode incorporates and adapts detection tables and rules from **Watermarks Remover** by **Guillaume Meyer** and contributors, MIT licence: https://github.com/guillaumemeyer/watermarks-remover. HumanTouch is not the author of that work; it adapts the detection part so that one plugin covers writing, cleaning, metadata and audit. The full notice and the list of what was taken, changed and left out are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The Audit mode incorporates and adapts detection tables and rules from **Watermarks Remover** by **Guillaume Meyer** and contributors, MIT licence: https://github.com/guillaumemeyer/watermarks-remover. HumanTouch is not the author of that work; it adapts the detection part so that one plugin covers writing, cleaning, metadata and audit.
+
+Since 3.4.0, the lists of AI-tool names and AI labels come from the same project and from its fork **claude-watermark-remover** by **haidrrrry** and contributors, MIT licence: https://github.com/haidrrrry/claude-watermark-remover. Thank you to both authors. HumanTouch uses the detection part only. The full notices and the list of what was taken, changed and left out are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Repository layout
 

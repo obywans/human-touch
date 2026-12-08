@@ -27,10 +27,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _clean_lib as lib  # noqa: E402
 import _meta_lib as meta  # noqa: E402
 import _audit_lib as audit  # noqa: E402
+import _vendor_lib as vendor  # noqa: E402
 
 DOCX_TEXT_RE = re.compile(r"<w:(?:t|delText)\b[^>]*>(.*?)</w:(?:t|delText)>", re.DOTALL)
 DOCX_PARTS_RE = re.compile(r"word/(document|header\d*|footer\d*|footnotes|endnotes|comments)\.xml")
 PROVENANCE_BINARY = (b"\xff\xd8", b"\x89PNG", b"RIFF", b"%PDF-", b"PK\x03\x04")
+PROVENANCE_EXT = (".html", ".htm", ".svg", ".avif", ".heic", ".heif", ".odt", ".ods", ".odp", ".odg")
 
 
 def docx_text(raw):
@@ -67,7 +69,7 @@ def main(argv=None) -> int:
         raw = sys.stdin.buffer.read() if args.path == "-" else lib.read_input_bytes(args.path)
         text, prov, prov_ins = None, [], None
         if args.path != "-":
-            if raw.startswith(PROVENANCE_BINARY) or args.path.lower().endswith((".html", ".htm")):
+            if raw.startswith(PROVENANCE_BINARY) or raw[4:8] == b"ftyp" or args.path.lower().endswith(PROVENANCE_EXT):
                 prov, prov_ins = provenance_lines(args.path, raw)
             if raw[:4] == b"PK\x03\x04" and args.path.lower().endswith(".docx"):
                 text = docx_text(raw)
@@ -81,6 +83,7 @@ def main(argv=None) -> int:
         return 1
 
     result = audit.audit_text(text) if text is not None else audit.AuditResult()
+    ai = vendor.merge(prov_ins.get("ai_markers", []) if prov_ins else [], vendor.scan_text(text) if text is not None else [])
     if args.json:
         print(json.dumps({
             "label": args.path,
@@ -90,6 +93,7 @@ def main(argv=None) -> int:
                           "source": f.source} for f in result.findings],
             "warnings": result.warnings,
             "provenance": prov_ins.get("provenance") if prov_ins else None,
+            "ai_markers": ai,
             "checked": audit.CHECKED, "not_checked": audit.NOT_CHECKED[0],
         }, indent=2, ensure_ascii=False))
         return 0
@@ -100,6 +104,9 @@ def main(argv=None) -> int:
     if prov:
         print()
         print("\n".join(prov))
+    if ai:
+        print()
+        print("\n".join(vendor.format_markers(ai)))
     return 0
 
 

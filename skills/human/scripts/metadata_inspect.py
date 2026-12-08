@@ -105,6 +105,10 @@ def main(argv=None) -> int:
           " The original file is not modified.")
     for note in ins.get("plan_notes", []):
         print(note)
+    if any(m["kind"] == "ai-disclosure" for m in ins.get("ai_markers", [])) and chosen & {"xmp", "exif", "text"}:
+        print("AI LABEL WARNING: this file carries an AI-disclosure label (IPTC DigitalSourceType). Removing the chosen "
+              "block(s) may delete it. Some laws require AI-generated content to stay marked (for example Article 50 "
+              "of the EU AI Act). Keep the label on content you publish.")
     if c2pa_handled:
         print("PROVENANCE: the C2PA content credentials will be REMOVED from the new file. This is not proof "
               "that no provenance signal remains: invisible pixel watermarks and server-side records can survive.")

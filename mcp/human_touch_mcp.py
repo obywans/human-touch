@@ -156,7 +156,9 @@ def tool_audit(args):
             raise ValueError(buf.getvalue().strip() or "audit failed")
         return buf.getvalue().strip()
     text = _text_arg(args, "text")
-    return audit.format_report(audit.audit_text(text), "pasted text")
+    report = audit.format_report(audit.audit_text(text), "pasted text")
+    markers = wm.vendor.format_markers(wm.vendor.scan_text(text))
+    return report + ("\n\n" + "\n".join(markers) if markers else "")
 
 
 def tool_clean(args):

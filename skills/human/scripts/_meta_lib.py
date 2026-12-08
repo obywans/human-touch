@@ -20,6 +20,8 @@ import struct
 import zipfile
 import zlib
 
+import _vendor_lib as vendor
+
 MAX_ZIP_TOTAL = 500 * 1024 * 1024
 MAX_PART = 50 * 1024 * 1024
 
@@ -34,7 +36,7 @@ def item(source, key, value, kind, why):
 
 def new_inspection(fmt):
     return {"format": fmt, "checked": [], "not_checked": [], "items": [],
-            "provenance": {"c2pa": None, "signatures": []}, "notes": [], "blocks": {}}
+            "provenance": {"c2pa": None, "signatures": []}, "notes": [], "blocks": {}, "ai_markers": []}
 
 
 # --- EXIF (TIFF structure) ---------------------------------------------------
@@ -415,6 +417,12 @@ def inspect_png(data):
                 if key == "XML:com.adobe.xmp":
                     ins["items"] += xmp_items(val)
                 elif val.strip():
+                    if key == "parameters" and "Steps:" in val and "Sampler:" in val:
+                        ins["ai_markers"].append(vendor.marker("ai-generation-data", "PNG text / parameters", val.strip()[:120],
+                                                               "a generation settings record (Stable Diffusion WebUI style)"))
+                    elif key in ("prompt", "workflow") and '"class_type"' in val:
+                        ins["ai_markers"].append(vendor.marker("ai-generation-data", f"PNG text / {key}", val.strip()[:120],
+                                                               "a node workflow record (ComfyUI style)"))
                     ins["items"].append(item("PNG text", key, val.strip()[:300],
                                              TEXT_KEYS.get(key.lower(), "other"), "Text chunk stored in the image."))
             elif t == b"eXIf":
@@ -485,6 +493,82 @@ def inspect_unknown(data, label):
         ins["notes"].append("Heuristic markers found: " + ", ".join(found) + ". Their contents were not read.")
     ins["provenance"]["c2pa"] = "possible (heuristic)" if b"c2pa" in data else None
     ins["notes"].append("Absence of markers here does not prove the file has no metadata.")
+    return ins
+
+
+HEIF_BRANDS = (b"avif", b"avis", b"heic", b"heix", b"heim", b"heis", b"mif1", b"msf1")
+
+
+def inspect_heif(data):
+    """AVIF and HEIC/HEIF: marker search only, the box structure is not parsed."""
+    ins = new_inspection("AVIF/HEIF (heuristic)")
+    head = data[: 8 * 1024 * 1024]
+    ins["checked"] = ["byte search for an XMP packet, an EXIF header and C2PA markers (heuristic)"]
+    ins["not_checked"] = ["EXIF fields and the box structure were NOT read (marker search only)", "C2PA signature validity"]
+    ins["notes"].append("Stripping AVIF/HEIF metadata is not supported by this tool.")
+    m = re.search(rb"<x:xmpmeta.*?</x:xmpmeta>", head, re.DOTALL)
+    if m:
+        ins["blocks"]["xmp"] = 1
+        ins["items"] += xmp_items(m.group(0).decode("utf-8", "replace"))
+    if b"Exif\0\0" in head:
+        ins["blocks"]["exif"] = 1
+        ins["notes"].append("An EXIF header is present; its fields were not read.")
+    ins["provenance"]["c2pa"] = "possible (heuristic)" if b"c2pa" in head else None
+    ins["notes"].append("Absence of markers here does not prove the file has no metadata.")
+    return ins
+
+
+_SVG_GEN = re.compile(r"<!--\s*((?:Generator|Created (?:with|by)|Generated (?:with|by))[^\n]*?)\s*-->", re.IGNORECASE)
+
+
+def inspect_svg(data):
+    ins = new_inspection("SVG")
+    text = data[: 4 * 1024 * 1024].decode("utf-8", "replace")
+    ins["checked"] = ["generator comments, Inkscape version, <metadata> Dublin Core fields, an XMP packet"]
+    ins["not_checked"] = ["embedded raster images (inspect them separately)", "scripts and external references"]
+    ins["notes"].append("Stripping SVG metadata is not supported by this tool.")
+    for c in _SVG_GEN.findall(text):
+        ins["items"].append(item("SVG comment", "generator", html.unescape(c)[:300], "software", "Program that wrote the file."))
+    for v in re.findall(r'\binkscape:version="([^"]*)"', text):
+        ins["items"].append(item("SVG root", "inkscape:version", v[:100], "software", "Inkscape version that saved the file."))
+    for name, kind in (("dc:creator", "identity"), ("dc:publisher", "identity"), ("dc:title", "description"),
+                       ("dc:description", "description"), ("cc:license", "identity")):
+        for m in re.finditer(rf"<{name}\b[^>]*>(.*?)</{name}>", text, re.DOTALL):
+            v = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", m.group(1))).split())
+            if v:
+                ins["items"].append(item("SVG metadata", name, v[:300], kind, "Dublin Core field stored in the drawing."))
+    if "<x:xmpmeta" in text:
+        ins["items"] += xmp_items(text)
+    ins["provenance"]["c2pa"] = False
+    return ins
+
+
+ODF_FIELDS = (("meta:generator", "software", "Program that created or last saved the file."),
+              ("meta:initial-creator", "identity", "Name of the first author."),
+              ("dc:creator", "identity", "Name of the last author."),
+              ("meta:creation-date", "time", "Creation date."), ("dc:date", "time", "Last modification date."),
+              ("dc:title", "description", "Title."), ("dc:subject", "description", "Subject."),
+              ("dc:description", "description", "Description."), ("meta:keyword", "description", "Keywords."))
+
+
+def inspect_odf(data, ext):
+    ins = new_inspection("ODF (" + ext + ")")
+    zf = _open_zip(data)
+    ins["checked"] = ["meta.xml fields, user-defined properties, signature parts"]
+    ins["not_checked"] = ["metadata of images embedded inside the document", "signature validity", "hidden text"]
+    ins["notes"].append("Stripping OpenDocument metadata is not supported by this tool.")
+    xml = _part(zf, "meta.xml") or ""
+    for name, kind, why in ODF_FIELDS:
+        vals = [" ".join(html.unescape(v).split()) for v in re.findall(rf"<{name}\b[^>]*>(.*?)</{name}>", xml, re.DOTALL)]
+        vals = [v for v in dict.fromkeys(vals) if v]
+        if vals:
+            ins["items"].append(item("meta.xml", name, "; ".join(vals)[:300], kind, why))
+    for n in re.findall(r'<meta:user-defined\b[^>]*\bmeta:name="([^"]*)"', xml):
+        ins["items"].append(item("meta.xml", html.unescape(n), "(user-defined property)", "other", "A property added by a person or template."))
+    sig = [n for n in zf.namelist() if n.startswith("META-INF/") and "signatures" in n.lower()]
+    if sig:
+        ins["provenance"]["signatures"].append("ODF digital signature part(s): " + ", ".join(sig))
+    ins["provenance"]["c2pa"] = False
     return ins
 
 
@@ -1555,6 +1639,13 @@ PARSE_ERRORS = (zipfile.BadZipFile, struct.error, zlib.error, NotImplementedErro
 
 
 def detect_and_inspect(path, data):
+    ins = _detect_and_inspect(path, data)
+    ins["ai_markers"] = vendor.merge(ins.get("ai_markers", []), vendor.scan_items(ins["items"]),
+                                     vendor.scan_bytes(data) if not data[:2] == b"PK" else [])
+    return ins
+
+
+def _detect_and_inspect(path, data):
     low = path.lower()
     try:
         if data[:2] == b"\xff\xd8":
@@ -1565,6 +1656,12 @@ def detect_and_inspect(path, data):
             return inspect_webp(data)
         if data[:5] == b"%PDF-":
             return inspect_pdf(data)
+        if data[4:8] == b"ftyp" and data[8:12] in HEIF_BRANDS:
+            return inspect_heif(data)
+        if low.endswith(".svg") and b"<svg" in data[:65536].lower():
+            return inspect_svg(data)
+        if data[:4] == b"PK\x03\x04" and low.endswith((".odt", ".ods", ".odp", ".odg")):
+            return inspect_odf(data, low.rsplit(".", 1)[1])
         if data[:4] == b"PK\x03\x04" and low.endswith((".docx", ".xlsx", ".pptx")):
             return inspect_ooxml(data, "OOXML (" + low.rsplit(".", 1)[1] + ")")
         if data[:4] == b"PK\x03\x04" and (low.endswith(".epub") or (data[30:38] == b"mimetype" and EPUB_MIME in data[38:80])):
@@ -1638,6 +1735,13 @@ def format_inspection(ins, path=""):
         lines.append(f"SIGNATURE: {s}. Editing the file would invalidate it. Validity was NOT checked.")
     for note in ins["notes"]:
         lines.append(f"Note: {note}")
+    ai = ins.get("ai_markers") or []
+    if ai:
+        lines.append("")
+        lines += vendor.format_markers(ai)
+        if any(m["kind"] == "ai-disclosure" for m in ai) and strip_supported(ins):
+            lines.append("  Warning: removing the XMP block also removes this AI label. Some laws require AI-generated "
+                         "content to stay marked (for example Article 50 of the EU AI Act). Keep it on content you publish.")
     removable = [b for b in ins["blocks"] if b != "c2pa" and ins["blocks"][b]]
     if removable and strip_supported(ins):
         lines.append("Removable blocks: " + ", ".join(sorted(removable)))
