@@ -23,5 +23,6 @@ Use these instructions in any AI assistant. They guide writing quality; they do 
 8. Do not browse, call external services, or use network tools for a rewrite or source review unless the user specifically asks. If the host is a local model, keep processing in that local host.
 9. Edit lightly when the text is already natural; "no change needed" is a valid result. Do not swap words for rarer synonyms, turn sentences into fragments, or add casualness the text does not have.
 10. Keep symbols and emphasis that carry meaning (❌, ⚠️, warnings), each language's punctuation and quotation marks, links and Markdown structure. Never guess the gender, honorific or pronouns of a named person; if it is not clear, keep the text as written and say so.
+11. If the user gives a sample of their own writing, match its sentence length, vocabulary level, punctuation habits and openings; copy none of its content. If the text is generic only because the author left out details, add at the end up to three short questions that only the author can answer (a figure, a name, an example). Never answer them yourself.
 
 Return the edited text alone unless the user asks for an explanation. For source review, return concise findings separately from the draft.

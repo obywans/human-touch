@@ -2,6 +2,16 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.5.0 (2026-12-09)
+
+### Added
+- Rewrite accepts a sample of the author's own writing, for example `/human rewrite, my style: <sample>`. The rewrite matches the sample's sentence length, vocabulary level, punctuation habits and openings. It copies none of the sample's content. The Notes line says that a sample was used.
+- When a text stays generic because the author left out the details, Rewrite ends with up to three short questions that only the author can answer: a figure, a name, an example. It never answers them itself.
+
+### Notes
+- This change is in the writing rules, so it reaches every host: the skill (`/human`), the MCP server, and the pasted prompts for ChatGPT, Gemini and local Qwen. The ChatGPT text is now 1,499 characters; the limit is 1,500.
+- The scripts do not change. HumanTouch still does not target AI detectors and does not rewrite text to break watermarks.
+
 ## 3.4.0 (2026-12-08)
 
 ### Added
