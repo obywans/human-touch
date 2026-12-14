@@ -271,7 +271,7 @@ python3 tests/test_media_strip.py              # EPUB, HTML, MP3 and MP4/M4A: in
 python3 tests/make_examples.py --check          # examples page matches the recorded outputs
 ```
 
-- Run `python3 -m unittest discover -s tests -q` to run all unit tests. The suite has 255 tests: 238 before 3.2.0, 18 from 3.2.0 and one fewer in 3.2.1. The 3.0.0 text said 195 tests; the real number was 196.
+- Run `python3 -m unittest discover -s tests -q` to run all unit tests. The suite has 279 tests (counted on 2026-12-14 with version 3.5.0): 238 before 3.2.0, 18 from 3.2.0, one fewer in 3.2.1 and 24 more since then. The 3.0.0 text said 195 tests; the real number was 196.
 - `tests/inputs/` holds twenty-one representative texts: the ten from before, plus technical documentation, a social post, a WhatsApp message, a business proposal, a personal message, and a second technical text, across English, Spanish, French and Romanian. Five more (17 to 21) were added in 2.3.0 for failures reported for similar tools: numbers with their units and logic words, warning symbols, Spanish quotation marks, a Romanian honorific with an ambiguous first name, and Plain mode.
 - `tests/recorded/` holds the outputs of `/human` on those inputs, one run per case. Cases 05 and 17 to 21 were recorded with 2.3.0, the others with earlier versions.
 - `tests/expectations.json` lists, for each case, every claim of the source as a group of accepted forms (a claim survives if any form is present), the facts that must survive word for word, and the phrases that must not appear.
@@ -297,6 +297,8 @@ The checker verifies the claims and facts it was told to look for. It does not r
 ## Credits
 
 HumanTouch is written by Obywans and Leonardo.
+
+Contact: obywans@gmail.com
 
 The Audit mode incorporates and adapts detection tables and rules from **Watermarks Remover** by **Guillaume Meyer** and contributors, MIT licence: https://github.com/guillaumemeyer/watermarks-remover. HumanTouch is not the author of that work; it adapts the detection part so that one plugin covers writing, cleaning, metadata and audit.
 
