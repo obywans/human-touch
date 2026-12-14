@@ -2,6 +2,11 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.5.1 (2026-12-14)
+
+### Documentation
+- README: the test count is 279, and the README has a contact line. The writing rules and the scripts do not change.
+
 ## 3.5.0 (2026-12-09)
 
 ### Added
