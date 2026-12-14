@@ -1,0 +1,27 @@
+name: tests (macOS arm64, weekly)
+# macOS arm64 runners are often busy on GitHub, so this check runs once a week instead of on every push.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.10", "3.12", "3.13"]
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+        env:
+          PYTHONUTF8: "1"
+      - name: Recorded examples are in sync
+        run: python tests/make_examples.py --check
+        env:
+          PYTHONUTF8: "1"

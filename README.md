@@ -88,7 +88,7 @@ You can also build `dist/human-touch.mcpb` with `python3 tools/build_packages.py
 
 ### Continuous integration
 
-The workflow `.github/workflows/tests.yml` runs all tests on Ubuntu, macOS and Windows. It uses Python 3.9, 3.10, 3.12 and 3.13. It also tests `install.ps1` on Windows.
+The workflow `.github/workflows/tests.yml` runs all tests on Ubuntu 24.04, macOS 15 on Intel and Windows, on every push. It uses Python 3.9, 3.10, 3.12 and 3.13. It also tests `install.ps1` on Windows. A separate workflow, `.github/workflows/tests-macos-arm-weekly.yml`, runs the same tests on macOS 15 on arm64 once a week, because GitHub often has no free macOS arm64 runner.
 
 ### Routes
 
@@ -311,7 +311,8 @@ plugin.json                       portable ChatGPT/Codex plugin manifest
 mcp/human_touch_mcp.py            MCP server (stdio, read-only tools)
 tools/build_packages.py           builds dist/human-skill.zip and dist/human-touch.mcpb
 install.sh, install.ps1           installers for macOS/Linux and Windows
-.github/workflows/tests.yml       tests on Ubuntu, macOS, Windows
+.github/workflows/tests.yml       tests on Ubuntu, macOS (Intel), Windows
+.github/workflows/tests-macos-arm-weekly.yml   weekly tests on macOS arm64
 skills/human/SKILL.md             the slash-command skill
 skills/human/VERSION              local package version, read by the update scripts
 skills/human/scripts/             MODOS_TECNICOS.md and ACTUALIZAR.md (read on demand); check_update.py, apply_update.py, _update_lib.py (updater); text_clean.py, file_clean.py,

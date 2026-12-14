@@ -2,6 +2,11 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## Unreleased
+
+### CI
+- The push workflow tests on macOS 15 on Intel instead of macOS arm64. macOS 15 on arm64 runs in a weekly workflow, `.github/workflows/tests-macos-arm-weekly.yml` (Mondays 06:00 UTC, also started by hand). GitHub cancelled the arm64 jobs on push for lack of runners, so runs showed as failed without a test error.
+
 ## 3.5.1 (2026-12-14)
 
 ### Documentation
