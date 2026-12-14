@@ -2,6 +2,18 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.5.3 (2026-12-14)
+
+### Changed
+- The rules follow Wikipedia revision 1391530170 of "Signs of AI writing" (compared with revision 1389877657, the base of 3.3.7).
+- Source-focused filler also covers a run of sentences that only say who reported on, quoted or "identified" the subject. Overgeneralized attributions with no named source ("frequently mentioned", "media outlets have noted") follow the Vague claims rule.
+- New rule: leftover drafting notes for an editor ("verify before publishing", "add if available", "editor note"), often in HTML comments. Rewrite keeps them and lists them in the Notes line; it never deletes them silently.
+- Corrective disclaimers: the "rather than" pattern also covers "partial rather than complete".
+
+### Notes
+- The shared core prompt, the Gemini Gem and the local Qwen prompt get one sentence about leftover notes. The ChatGPT text does not change: it is at 1,499 of 1,500 characters.
+- The scripts do not change.
+
 ## 3.5.2 (2026-12-14)
 
 ### CI
