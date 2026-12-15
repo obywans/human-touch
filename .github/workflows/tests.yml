@@ -9,7 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-15-intel, windows-latest]
-        python: ["3.9", "3.10", "3.12", "3.13"]
+        python: ["3.9", "3.10", "3.12", "3.13", "3.14"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -28,6 +28,8 @@ jobs:
         if: runner.os == 'Windows'
         shell: powershell
         run: |
+          # pull_request runs check out a detached merge commit; the update path (git pull) needs a branch
+          git -C "$env:GITHUB_WORKSPACE" switch -q -C ci-smoke
           $fake = Join-Path $env:RUNNER_TEMP 'fakehome'
           New-Item -ItemType Directory -Force -Path $fake | Out-Null
           $env:USERPROFILE = $fake
