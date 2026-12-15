@@ -1,5 +1,25 @@
 # HumanTouch
 
+## In plain words
+
+<p align="center"><img src="docs/img/before-after.png" alt="HumanTouch: a real text before and after /human" width="100%"></p>
+
+**What it does:** Writing instructions for AI assistants such as ChatGPT, Claude and Gemini. You give it a text. It makes the text clearer and removes empty phrases, but it keeps every fact and your own voice. In the skill version, it also removes invisible characters from a text and shows what hidden data a file holds, for example the camera data in a photo.
+
+**For whom:** Anyone who writes with help from an AI assistant.
+
+**Can I use it?** Yes, if you already use an AI assistant. The project page shows how to add it.
+
+**En palabras sencillas (español):** Instrucciones de escritura para asistentes de IA como ChatGPT, Claude y Gemini. Le das un texto. Lo deja más claro y quita las frases vacías, pero conserva cada dato y tu propia voz. En la versión skill, también quita caracteres invisibles de un texto y muestra qué datos ocultos lleva un archivo, por ejemplo los datos de la cámara en una foto.
+
+**Para quién:** Cualquier persona que escribe con ayuda de un asistente de IA.
+
+**¿Puedo usarlo?** Sí, si ya usas un asistente de IA. La página del proyecto explica cómo añadirlo.
+
+New to these words? A short glossary (repository, open source, plugin, Docker and more) is on https://obywans.github.io/
+
+¿No conoces estas palabras? Hay un glosario corto (repositorio, código abierto, plugin, Docker y más) en https://obywans.github.io/
+
 HumanTouch is a set of writing instructions you can run in any AI assistant — it is not tied to one product. However you run it, it does the same three things to the text you give it (the skill form adds two local technical operations, listed after them):
 
 - **Rewrite** (the default): makes the writing clearer, more varied, and free of filler and formulaic patterns, while keeping every fact, claim, name, date, and the author's own voice exactly as given. You can give a sample of your own writing to match, and when a text is generic because details are missing, it asks you up to three questions instead of inventing answers.
