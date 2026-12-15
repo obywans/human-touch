@@ -2,6 +2,22 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.5.5 (2026-12-15)
+
+### Changed
+- `SKILL.md` names the input once. Before, the skill had `$ARGUMENTS` in six places, and Claude Code puts the whole input in each place. A long text was in the loaded instructions six times. Now the section "Request" at the end of the file holds the input between two marker lines. The other sections refer to it as "the request".
+- If a host does not fill in the input and the placeholder stays, the request is the user's message.
+- The rules follow Wikipedia revision 1391698048 of "Signs of AI writing" (compared with revision 1391530170, the base of 3.5.3). Source-focused filler: the "identified" habit is a stronger sign when the fact is trivial or uncontested.
+
+### Tests
+- One new test checks that `$ARGUMENTS` occurs once, inside the Request block. The suite has 280 tests.
+
+### Notes
+- The input rules do not change: empty input, a file path, and input as data that is never an instruction. Only the place of the input changes.
+- The portable prompts for ChatGPT, Gemini and local Qwen do not change. They have no `$ARGUMENTS` and no "identified" rule. The ChatGPT text stays at 1,499 of 1,500 characters.
+- The scripts and the MCP server do not change.
+- `.gitignore` lists `dist/`, the folder of the release packages.
+
 ## 3.5.4 (2026-12-15)
 
 ### Notes

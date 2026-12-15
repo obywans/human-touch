@@ -12,3 +12,6 @@ __pycache__/
 # apply_update.py writes here before an atomic os.replace(); should never
 # survive, but ignore it in case a crash leaves one behind during testing
 *.update-tmp
+
+# Release packages written by tools/build_packages.py
+dist/

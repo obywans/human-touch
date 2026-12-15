@@ -221,5 +221,15 @@ class UpdateCheckToolTests(unittest.TestCase):
         self.assertEqual(names, ["human_audit", "human_clean", "human_metadata_inspect", "human_update_check"])
 
 
+class SkillInputTests(unittest.TestCase):
+    def test_input_placeholder_appears_once_inside_the_request_block(self):
+        # Claude Code puts the whole input at each placeholder, so one place keeps a long text from loading six times.
+        src = read("skills", "human", "SKILL.md")
+        self.assertEqual(src.count("$ARGUMENTS"), 1)
+        block = src.split("<<<HUMAN_REQUEST\n", 1)[1].split("\nHUMAN_REQUEST>>>", 1)[0]
+        self.assertEqual(block, "$ARGUMENTS")
+        self.assertTrue(src.rstrip().endswith("HUMAN_REQUEST>>>"))
+
+
 if __name__ == "__main__":
     unittest.main()
