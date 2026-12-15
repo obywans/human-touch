@@ -2,6 +2,25 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.6.0 (2026-12-15)
+
+### Added
+- `adapters/chatgpt/PROJECT-INSTRUCTIONS.md`: the full rules for ChatGPT. Paste it in the Instructions field of a ChatGPT Project or a Custom GPT. It is the same text as the shared core prompt, the Gemini Gem and the local Qwen prompt.
+- Before, ChatGPT had only the short text for the field "Customize ChatGPT". That text is at 1,499 of 1,500 characters, so it did not get the rules of 3.5.3 and 3.5.5. The short text stays for that field.
+
+### Changed
+- The shared core prompt, the Gemini Gem and the local Qwen prompt get the source rule of 3.5.5: cut empty mentions of sources, mainly when the fact is trivial or uncontested, and keep every citation the author gave.
+- README: the host table has one row for each ChatGPT text and one row for Gemini.
+
+### Tests
+- Three new tests. The four full prompts must be the same text. The full ChatGPT text must have 8,000 characters or fewer. The short text must have 1,500 characters or fewer. The suite has 283 tests.
+
+### Notes
+- The 8,000-character limit of a Custom GPT comes from user reports, not from an official OpenAI page. The full text has 5,237 characters.
+- The MCP resource `humantouch://rules` reads the shared core prompt, so the MCP server and `human-touch.mcpb` also get the source rule. The MCP code does not change.
+- `SKILL.md` and the scripts do not change.
+- Hosts with pasted text get no update notice. Paste the new text again.
+
 ## 3.5.5 (2026-12-15)
 
 ### Changed

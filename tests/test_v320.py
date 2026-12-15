@@ -231,5 +231,19 @@ class SkillInputTests(unittest.TestCase):
         self.assertTrue(src.rstrip().endswith("HUMAN_REQUEST>>>"))
 
 
+class AdapterTests(unittest.TestCase):
+    def test_full_prompts_are_the_same_text(self):
+        core = read("adapters", "shared", "CORE-PROMPT.md")
+        for parts in (("gemini", "GEM.md"), ("local-qwen", "SYSTEM-PROMPT.md"), ("chatgpt", "PROJECT-INSTRUCTIONS.md")):
+            self.assertEqual(read("adapters", *parts), core, "/".join(parts))
+
+    def test_chatgpt_project_text_fits_a_custom_gpt(self):
+        # shortcut: 8,000 is the Custom GPT limit that users report, not an official OpenAI figure; recheck if OpenAI publishes one.
+        self.assertLessEqual(len(read("adapters", "chatgpt", "PROJECT-INSTRUCTIONS.md")), 8000)
+
+    def test_chatgpt_short_text_fits_customize_chatgpt(self):
+        self.assertLessEqual(len(read("adapters", "chatgpt", "CUSTOM-INSTRUCTIONS.md")), 1500)
+
+
 if __name__ == "__main__":
     unittest.main()

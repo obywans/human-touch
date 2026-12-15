@@ -47,7 +47,7 @@ The ChatGPT/Codex portable plugin format is documented by [OpenAI](https://devel
 
 **Local means local only when you use a model running on your device.** The same prompt can be used in ChatGPT, Codex, or Gemini, but those services process your conversation according to their own cloud settings. This package does not make those services local.
 
-This package is version `3.5.5`.
+This package is version `3.6.0`.
 
 ## Install
 
@@ -82,11 +82,15 @@ The installer keeps one clone in `~/.human-touch`. It links the clone into the s
 | Gemini CLI | installer, options `--agents` and `--gemini-command` | `/human` | No. Gemini CLI is not on the test machine |
 | Claude Desktop, Cursor, LM Studio | MCP server (see below) | tools `human_audit`, `human_clean`, `human_metadata_inspect`, `human_update_check` | Protocol: yes. Inside the desktop apps: no |
 | claude.ai (web, desktop, phone) | upload `human-skill.zip` (Customize, Skills, Upload a skill) | no slash command is documented | No |
-| ChatGPT, Gemini app, Gems, Custom GPTs | paste the text from `adapters/` | none. These hosts have no slash commands | Not applicable. Text only |
+| ChatGPT, field "Customize ChatGPT" | paste `adapters/chatgpt/CUSTOM-INSTRUCTIONS.md` (short text, fewer rules) | none. These hosts have no slash commands | Not applicable. Text only |
+| ChatGPT Projects and Custom GPTs | paste `adapters/chatgpt/PROJECT-INSTRUCTIONS.md` (all the rules) in the Instructions field | none | Not applicable. Text only |
+| Gemini app, Gems | paste `adapters/gemini/GEM.md` | none | Not applicable. Text only |
 | Local Qwen, llama.cpp, other local models | paste `adapters/local-qwen/SYSTEM-PROMPT.md` as the system prompt | none | Not applicable. Text only |
 | Open WebUI | use an MCP-to-OpenAPI proxy, for example `mcpo` | tools | No |
 
 Text-only hosts get the writing rules only. They do not get Clean, Metadata or Audit. No phone app runs local scripts.
+
+ChatGPT has two texts. The short text fits the 1,500-character field "Customize ChatGPT", so it has fewer rules. The full text has the same rules as the Gemini and local prompts. Use the full text where the field accepts it, for example in a Project or a Custom GPT.
 
 **Help us test.** The maintainer tested only the rows marked "Yes". Please test your host and your system. Then open an issue at https://github.com/obywans/human-touch/issues. Write your operating system, your host, and the result.
 
@@ -291,7 +295,7 @@ python3 tests/test_media_strip.py              # EPUB, HTML, MP3 and MP4/M4A: in
 python3 tests/make_examples.py --check          # examples page matches the recorded outputs
 ```
 
-- Run `python3 -m unittest discover -s tests -q` to run all unit tests. The suite has 280 tests (counted on 2026-12-15 with version 3.5.5): 238 before 3.2.0, 18 from 3.2.0, one fewer in 3.2.1, 24 more up to 3.5.0 and one more in 3.5.5. The 3.0.0 text said 195 tests; the real number was 196.
+- Run `python3 -m unittest discover -s tests -q` to run all unit tests. The suite has 283 tests (counted on 2026-12-15 with version 3.6.0): 238 before 3.2.0, 18 from 3.2.0, one fewer in 3.2.1, 24 more up to 3.5.0, one more in 3.5.5 and three more in 3.6.0. The 3.0.0 text said 195 tests; the real number was 196.
 - `tests/inputs/` holds twenty-one representative texts: the ten from before, plus technical documentation, a social post, a WhatsApp message, a business proposal, a personal message, and a second technical text, across English, Spanish, French and Romanian. Five more (17 to 21) were added in 2.3.0 for failures reported for similar tools: numbers with their units and logic words, warning symbols, Spanish quotation marks, a Romanian honorific with an ambiguous first name, and Plain mode.
 - `tests/recorded/` holds the outputs of `/human` on those inputs, one run per case. Cases 05 and 17 to 21 were recorded with 2.3.0, the others with earlier versions.
 - `tests/expectations.json` lists, for each case, every claim of the source as a group of accepted forms (a claim survives if any form is present), the facts that must survive word for word, and the phrases that must not appear.
