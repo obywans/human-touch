@@ -16,7 +16,7 @@ Every correction is recorded here, starting with 1.0.1. Each version is tagged i
 - Three new tests. The four full prompts must be the same text. The full ChatGPT text must have 8,000 characters or fewer. The short text must have 1,500 characters or fewer. The suite has 283 tests.
 
 ### Notes
-- The 8,000-character limit of a Custom GPT comes from user reports, not from an official OpenAI page. The full text has 5,237 characters.
+- The 8,000-character limit of a Custom GPT comes from user reports, not from an official OpenAI page. The full text has 5,201 characters.
 - The MCP resource `humantouch://rules` reads the shared core prompt, so the MCP server and `human-touch.mcpb` also get the source rule. The MCP code does not change.
 - `SKILL.md` and the scripts do not change.
 - Hosts with pasted text get no update notice. Paste the new text again.
