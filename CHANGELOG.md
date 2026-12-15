@@ -2,6 +2,11 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.5.4 (2026-12-15)
+
+### Notes
+- Version and date update. The writing rules, the scripts and the prompts do not change.
+
 ## 3.5.3 (2026-12-14)
 
 ### Changed
