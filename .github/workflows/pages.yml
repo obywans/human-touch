@@ -1,0 +1,39 @@
+name: Project page
+# Rebuilds the GitHub Pages project page (branch gh-pages) from README.md.
+on:
+  push:
+    branches: [main]
+    paths: [README.md, .github/pages/**, .github/workflows/pages.yml]
+  release:
+    types: [published, edited, deleted]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: project-page
+  cancel-in-progress: true
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: gp
+      - name: Install pandoc
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq pandoc
+      - name: Build page
+        run: python3 .github/pages/build_page.py gp/index.html
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PAGE_TITLE: "HumanTouch"
+          PAGE_TAG: "Writing-quality skill for AI coding assistants"
+      - name: Publish
+        run: |
+          cd gp
+          git add index.html
+          git diff --cached --quiet && { echo "Page is up to date"; exit 0; }
+          git -c user.name='Obywans' -c user.email='43101741+obywans@users.noreply.github.com' commit -q -m "Regenerate project page from README"
+          git push origin gh-pages
