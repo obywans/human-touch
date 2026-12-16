@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HumanTouch | obywans</title>
+<meta name="description" content="HumanTouch (/human) v3.6.0: writing-quality skill for Claude Code, Codex, Gemini CLI, ChatGPT and local models. Natural rewrite, code-safe edits, plain mode, source review, Unicode cleaning, metadata, watermark audit. Updated December 2026 by Obywans, S.O.F.I.A and Leonardo.">
+<meta property="og:title" content="HumanTouch"><meta property="og:description" content="HumanTouch (/human) v3.6.0: writing-quality skill for Claude Code, Codex, Gemini CLI, ChatGPT and local models. Natural rewrite, code-safe edits, plain mode, source review, Unicode cleaning, metadata, watermark audit. Updated December 2026 by Obywans, S.O.F.I.A and Leonardo.">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1d2733;--mut:#5b6b7b;--acc:#1f6feb;--line:#dde3ea;--code:#eef1f5}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1621;--card:#16212e;--ink:#e6edf3;--mut:#9fb0c0;--acc:#58a6ff;--line:#26384a;--code:#0b121b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}header{background:linear-gradient(135deg,#0f2b46,#1f4e79);color:#fff;padding:56px 20px 44px}
+.wrap{max-width:860px;margin:0 auto}h1.t{margin:0 0 8px;font-size:2.2rem}.tag{margin:0 0 22px;font-size:1.1rem;opacity:.9}
+.btn{display:inline-block;margin:0 10px 10px 0;padding:10px 18px;border-radius:6px;background:#fff;color:#0f2b46;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+main{padding:28px 20px 40px}article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 28px 24px}
+article img{max-width:100%;height:auto}pre,code{background:var(--code);border-radius:4px}code{padding:2px 5px;font-size:.92em}pre{padding:14px;overflow:auto}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+h2,h3{margin-top:1.8em}blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--acc);color:var(--mut)}
+footer{max-width:860px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.9rem}
+a:focus-visible,.btn:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+</style></head><body>
+<header><div class="wrap"><h1 class="t">HumanTouch</h1><p class="tag">HumanTouch (/human) v3.6.0: writing-quality skill for Claude Code, Codex, Gemini CLI, ChatGPT and local models. Natural rewrite, code-safe edits, plain mode, source review, Unicode cleaning, metadata, watermark audit. Updated December 2026 by Obywans, S.O.F.I.A and Leonardo.</p>
+<a class="btn" href="https://github.com/obywans/human-touch">View on GitHub</a><a class="btn alt" href="https://github.com/obywans/human-touch/releases/latest">Latest release</a><a class="btn alt" href="https://obywans.github.io/">All projects</a></div></header>
+<main><div class="wrap"><article>
+
+<h2 id="in-plain-words">In plain words</h2>
+<p align="center"><img src="https://raw.githubusercontent.com/obywans/human-touch/main/docs/img/before-after.png" alt="HumanTouch: a real text before and after /human" width="100%"></p>
+
+<p><strong>What it does:</strong> Writing instructions for AI assistants such as ChatGPT, Claude and Gemini. You give it a text. It makes the text clearer and removes empty phrases, but it keeps every fact and your own voice. In the skill version, it also removes invisible characters from a text and shows what hidden data a file holds, for example the camera data in a photo.</p>
+<p><strong>For whom:</strong> Anyone who writes with help from an AI assistant.</p>
+<p><strong>Can I use it?</strong> Yes, if you already use an AI assistant. The project page shows how to add it.</p>
+<p>New to these words? A short glossary (repository, open source, plugin, Docker and more) is on <a href="https://obywans.github.io/">https://obywans.github.io/</a></p>
+<p>HumanTouch is a set of writing instructions you can run in any AI assistant — it is not tied to one product. However you run it, it does the same three things to the text you give it (the skill form adds two local technical operations, listed after them):</p>
+<ul>
+<li><strong>Rewrite</strong> (the default): makes the writing clearer, more varied, and free of filler and formulaic patterns, while keeping every fact, claim, name, date, and the author's own voice exactly as given. You can give a sample of your own writing to match, and when a text is generic because details are missing, it asks you up to three questions instead of inventing answers.</li>
+<li><strong>Code-safe rewrite</strong>: the same, but for text mixed with code — fenced code blocks, inline code, commands, identifiers, URLs, and configuration values are left byte-for-byte untouched.</li>
+<li><strong>Source review</strong>: checks a draft's claims against sources you supply, flags unsupported claims and missing or mismatched citations, and never invents a reference.</li>
+</ul>
+<p>In the skill form, three further, separate operations run local scripts (see "Technical modes: Clean, Metadata and Audit"):</p>
+<ul>
+<li><strong>Clean</strong>: finds and removes invisible or anomalous Unicode (zero-width characters, odd spaces, direction marks, hidden tag characters, control characters) in text and in TXT, Markdown, HTML and DOCX files, and extracts and cleans the text of PDFs. It never changes wording and always reports what it changed.</li>
+<li><strong>Metadata</strong>: shows what a file reveals (EXIF, XMP, IPTC, Office and OpenDocument properties, PDF info, HTML meta, SVG, EPUB, MP3, MP4/M4A and AVIF/HEIC) and explains it. It also lists names of AI tools in software and generator fields, generation records and AI labels (IPTC DigitalSourceType). Each one is a claim made inside the file, not proof of AI authorship. It removes metadata only with your explicit consent, from JPEG, PNG, Office, PDF, HTML, EPUB, MP3 and MP4/M4A files. C2PA content credentials and digital signatures are preserved by default; with the explicit <code>--remove-provenance</code> option (JPEG and PNG, dry run first) the credentials can be removed from a new copy.</li>
+<li><strong>Audit</strong>: report-only detection of hidden watermark carriers in text and files (variation selectors, combining joiners, noncharacters, reserved and private-use code points, deprecated format controls, look-alike letters inside Latin words, plus everything Clean finds) and of provenance markers (C2PA, signatures) by presence, and of AI-tool names and AI labels (from about 50 tools, such as ChatGPT, Claude, Gemini, Midjourney and Stable Diffusion). It changes nothing (Clean then removes the stray invisible ones it flagged) and says plainly what it cannot see: statistical watermarks in word choice need the provider's secret key and cannot be confirmed or ruled out locally.</li>
+</ul>
+<p><strong>What it is for:</strong> better writing. Clearer, more specific, more varied text in the register you need.</p>
+<p><strong>What it is not:</strong> a tool for AI-detection evasion or disguising plagiarism. It does not target any detector, promise a score, verify sources it cannot access, or claim that paraphrased copied work is original.</p>
+<h2 id="one-set-of-rules-several-hosts">One set of rules, several hosts</h2>
+<p>The writing rules and modes live in <code>skills/human/SKILL.md</code> for the skill form; the same rules in host-neutral form live in <code>adapters/shared/CORE-PROMPT.md</code>. Neither needs an MCP server or any other external service; both are instructions only, and whichever assistant you run them in does the actual writing. Only the skill form (<code>skills/human/</code>) can check its own version and, with your consent, update itself — see "Auto-update" below. The portable adapters below are plain text you paste into another assistant; they cannot run scripts, so they have no update mechanism and never will — update them by pasting in a newer version yourself.</p>
+<p>See <a href="#install">Install</a> for every host.</p>
+<p>The ChatGPT/Codex portable plugin format is documented by <a href="https://developers.openai.com/plugins/build/plugins">OpenAI</a>. ChatGPT Custom Instructions are an account setting, not local inference (<a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">OpenAI instructions</a>). Gemini Gems accept reusable instructions (<a href="https://support.google.com/gemini/answer/15236405">Google instructions</a>). For local llama.cpp, the system message is passed by the client with each chat request (<a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md">llama.cpp server guide</a>).</p>
+<p><strong>Local means local only when you use a model running on your device.</strong> The same prompt can be used in ChatGPT, Codex, or Gemini, but those services process your conversation according to their own cloud settings. This package does not make those services local.</p>
+<p>This package is version <code>3.6.0</code>.</p>
+<h2 id="install">Install</h2>
+<p>HumanTouch is one skill. It has one route for Claude Code: the skill folder. The command is always <code>/human</code>.</p>
+<p><strong>Requirement:</strong> Python 3.9 or newer, and git. Use <code>python3</code> on macOS and Linux. Use <code>py -3</code> or <code>python</code> on Windows.</p>
+<p><strong>macOS and Linux:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/obywans/human-touch ~/.human-touch <span class="kw">&amp;&amp;</span> <span class="fu">sh</span> ~/.human-touch/install.sh</span></code></pre></div>
+<p><strong>Windows (PowerShell):</strong></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>git clone https<span class="op">://</span>github<span class="op">.</span><span class="fu">com</span><span class="op">/</span>obywans<span class="op">/</span>human-touch <span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span>\<span class="op">.</span><span class="fu">human</span><span class="op">-</span>touch<span class="op">;</span> powershell <span class="op">-</span>ExecutionPolicy Bypass <span class="op">-</span>File <span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span>\<span class="op">.</span><span class="fu">human</span><span class="op">-</span>touch\install<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
+<p>The installer keeps one clone in <code>~/.human-touch</code>. It links the clone into the skills folder of each host. It never overwrites a file or folder that exists. Options: <code>--claude</code>, <code>--agents</code>, <code>--gemini-command</code> (<code>-Claude</code>, <code>-Agents</code>, <code>-GeminiCommand</code> on Windows).</p>
+<p><strong>Update.</strong> Each time you run <code>/human</code>, the skill checks for a new version first. The check contacts GitHub at most once in an hour. If a new version exists, <code>/human</code> asks you after the answer. You can also run <code>git -C ~/.human-touch pull</code>.</p>
+<p><strong>Package routes.</strong> The files <code>human-skill.zip</code> (claude.ai) and <code>human-touch.mcpb</code> (Claude Desktop) cannot update themselves. The skill tells you the new version number and the release link. Download the new file from the release page and upload or install it again.</p>
+<h3 id="hosts">Hosts</h3>
+<table>
+<thead>
+<tr>
+<th>Host</th>
+<th>How to install</th>
+<th>Command</th>
+<th>Tested by the maintainer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>installer, option <code>--claude</code></td>
+<td><code>/human</code></td>
+<td>Yes, on macOS, in a new session</td>
+</tr>
+<tr>
+<td>Codex CLI, IDE, ChatGPT desktop</td>
+<td>installer, option <code>--agents</code></td>
+<td><code>$human</code> (Codex uses <code>$</code>, not <code>/</code>)</td>
+<td>Yes, <code>$human audit</code> on macOS with Codex CLI</td>
+</tr>
+<tr>
+<td>Gemini CLI</td>
+<td>installer, options <code>--agents</code> and <code>--gemini-command</code></td>
+<td><code>/human</code></td>
+<td>No. Gemini CLI is not on the test machine</td>
+</tr>
+<tr>
+<td>Claude Desktop, Cursor, LM Studio</td>
+<td>MCP server (see below)</td>
+<td>tools <code>human_audit</code>, <code>human_clean</code>, <code>human_metadata_inspect</code>, <code>human_update_check</code></td>
+<td>Protocol: yes. Inside the desktop apps: no</td>
+</tr>
+<tr>
+<td>claude.ai (web, desktop, phone)</td>
+<td>upload <code>human-skill.zip</code> (Customize, Skills, Upload a skill)</td>
+<td>no slash command is documented</td>
+<td>No</td>
+</tr>
+<tr>
+<td>ChatGPT, field "Customize ChatGPT"</td>
+<td>paste <code>adapters/chatgpt/CUSTOM-INSTRUCTIONS.md</code> (short text, fewer rules)</td>
+<td>none. These hosts have no slash commands</td>
+<td>Not applicable. Text only</td>
+</tr>
+<tr>
+<td>ChatGPT Projects and Custom GPTs</td>
+<td>paste <code>adapters/chatgpt/PROJECT-INSTRUCTIONS.md</code> (all the rules) in the Instructions field</td>
+<td>none</td>
+<td>Not applicable. Text only</td>
+</tr>
+<tr>
+<td>Gemini app, Gems</td>
+<td>paste <code>adapters/gemini/GEM.md</code></td>
+<td>none</td>
+<td>Not applicable. Text only</td>
+</tr>
+<tr>
+<td>Local Qwen, llama.cpp, other local models</td>
+<td>paste <code>adapters/local-qwen/SYSTEM-PROMPT.md</code> as the system prompt</td>
+<td>none</td>
+<td>Not applicable. Text only</td>
+</tr>
+<tr>
+<td>Open WebUI</td>
+<td>use an MCP-to-OpenAPI proxy, for example <code>mcpo</code></td>
+<td>tools</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Text-only hosts get the writing rules only. They do not get Clean, Metadata or Audit. No phone app runs local scripts.</p>
+<p>ChatGPT has two texts. The short text fits the 1,500-character field "Customize ChatGPT", so it has fewer rules. The full text has the same rules as the Gemini and local prompts. Use the full text where the field accepts it, for example in a Project or a Custom GPT.</p>
+<p><strong>Help us test.</strong> The maintainer tested only the rows marked "Yes". Please test your host and your system. Then open an issue at <a href="https://github.com/obywans/human-touch/issues">https://github.com/obywans/human-touch/issues</a>. Write your operating system, your host, and the result.</p>
+<h3 id="mcp-server">MCP server</h3>
+<p>The file <code>mcp/human_touch_mcp.py</code> is an MCP server. It uses the Python standard library and speaks MCP over stdio. It supports revision 2026-07-28 (no handshake) and the older revisions (<code>initialize</code>).</p>
+<p>The server has four read-only tools. Only <code>human_update_check</code> uses the network. It makes one HTTPS request to the GitHub releases API when you ask for it. It returns the installed version, the latest version and the release link. It sends nothing else. Claude Desktop does not update an extension, so reinstall the extension by hand. The server also gives the writing rules as a resource. It has no tool that needs consent, for example metadata removal. It has no prompt named <code>human</code>, so it adds no second command name. Do not add it to Claude Code. <code>/human</code> already does the same work there.</p>
+<p>Add this to <code>claude_desktop_config.json</code>. On macOS the file is in <code>~/Library/Application Support/Claude/</code>. On Windows it is in <code>%APPDATA%\Claude\</code>. On Linux it is in <code>~/.config/Claude/</code>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span> <span class="dt">&quot;mcpServers&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;human-touch&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;command&quot;</span><span class="fu">:</span> <span class="st">&quot;python3&quot;</span><span class="fu">,</span> <span class="dt">&quot;args&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;/ABSOLUTE/PATH/TO/.human-touch/mcp/human_touch_mcp.py&quot;</span><span class="ot">]</span> <span class="fu">}</span> <span class="fu">}</span> <span class="fu">}</span></span></code></pre></div>
+<p>On Windows, use <code>"command": "python"</code>. Write each backslash in the path as <code>\\</code>. Then restart the app. Gemini CLI uses the same <code>mcpServers</code> object in <code>~/.gemini/settings.json</code>.</p>
+<p>You can also build <code>dist/human-touch.mcpb</code> with <code>python3 tools/build_packages.py</code>. Install it from the Extensions settings of Claude Desktop.</p>
+<h3 id="continuous-integration">Continuous integration</h3>
+<p>The workflow <code>.github/workflows/tests.yml</code> runs all tests on Ubuntu 24.04, macOS 15 on Intel and Windows, on every push. It uses Python 3.9, 3.10, 3.12 and 3.13. It also tests <code>install.ps1</code> on Windows. A separate workflow, <code>.github/workflows/tests-macos-arm-weekly.yml</code>, runs the same tests on macOS 15 on arm64 once a week, because GitHub often has no free macOS arm64 runner.</p>
+<h3 id="routes">Routes</h3>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Command</th>
+<th>Update</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skill folder (installer above): Claude Code, Codex CLI and IDE, Gemini CLI</td>
+<td><code>/human</code> (<code>$human</code> in Codex)</td>
+<td>The skill asks for consent, then runs <code>apply_update.py</code>.</td>
+</tr>
+<tr>
+<td>MCP server: Claude Desktop, Cursor, LM Studio, Open WebUI with a proxy</td>
+<td>tools</td>
+<td>The tool <code>human_update_check</code> shows the new version. Run <code>git -C ~/.human-touch pull</code>, or install the new <code>human-touch.mcpb</code> again.</td>
+</tr>
+<tr>
+<td><code>human-skill.zip</code>, <code>human-touch.mcpb</code></td>
+<td>claude.ai or Claude Desktop</td>
+<td>No self-update. Download the new file from the release page.</td>
+</tr>
+<tr>
+<td>Text only: ChatGPT, Gemini app, Gems, Custom GPTs, local models</td>
+<td>none</td>
+<td>No update check exists. Copy the new text from <code>adapters/</code> and paste it again.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="move-from-the-plugin-route">Move from the plugin route</h3>
+<p>Did you install HumanTouch as a Claude Code plugin (versions 2.4.0 to 2.5.1 or 3.2.0)? No plugin update reaches version 3.x. Run these two commands:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> plugin uninstall human-touch@human-touch</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sh</span> ~/.human-touch/install.sh</span></code></pre></div>
+<p>If <code>~/.human-touch</code> does not exist, run the clone command from the Install section first. On Windows, run the PowerShell command from the Install section instead.</p>
+<h2 id="auto-update-skill-form-only">Auto-update (skill form only)</h2>
+<p>This section applies to the skill form installed at <code>skills/human/</code>. The portable adapters have no update mechanism — see above.</p>
+<p>Once installed, <code>/human</code> checks whether a newer version exists, and asks you, in your own language, before doing anything about it.</p>
+<p><strong>How it works:</strong> the first thing <code>/human</code> does is run <code>scripts/check_update.py</code>, which compares your installed version (<code>skills/human/VERSION</code>) against <a href="https://github.com/obywans/human-touch/releases/latest">the latest GitHub release</a>. To avoid hitting GitHub on every single use, it caches the result in <code>~/.cache/human-touch/update-state.json</code> and only checks again after about one hour.</p>
+<p>If a newer version exists, the rewrite is delivered exactly as normal, and only afterward — never before, never in the middle — does <code>/human</code> add one line asking, in the language you wrote to it in, whether you want to update now. Nothing is applied unless you answer yes. If you do, <code>scripts/apply_update.py</code> runs and reports whether it actually succeeded; if you say no, or don't answer, nothing happens and it won't ask again that session.</p>
+<p><strong>Old plugin and package installs.</strong> For an old plugin install, the check prints the installed and the latest version. The skill tells you to move to the skill folder. See "Move from the plugin route". It never writes in the plugin folders. For a package install, the skill gives a notice and the link, and does not claim to update itself.</p>
+<p><strong>What "update" means here:</strong> only the files in <code>skills/human/</code> (mainly <code>SKILL.md</code> and <code>VERSION</code>) are replaced with the new release's versions. Nothing downloaded is ever executed as code — a copy-mode update downloads a release source archive from GitHub and copies specific files out of it; a git-mode update runs a fast-forward-only <code>git pull</code>-equivalent, which git itself refuses if your copy has local changes or has diverged.</p>
+<p><strong>Safety, in order:</strong></p>
+<ul>
+<li>Every request goes to the fixed, hardcoded <code>github.com/obywans/human-touch</code> API endpoint — never a URL from a file, argument, or anything downloaded.</li>
+<li>If you installed via <code>git clone</code>/<code>ln -s</code>, it checks <code>git remote get-url origin</code> actually points at the official repo before touching anything. A fork is left alone, with instructions to update it yourself.</li>
+<li>If you installed via a plain copy (<code>cp -R</code>), it still works: version detection and the update itself use the files on disk, not git.</li>
+<li>Any uncommitted local edits to a git install stop the update — it will not overwrite your changes.</li>
+<li>Any problem at all (offline, GitHub down, a malformed response, a permission error, a fork, local edits) leaves every file exactly as it was and is reported as "could not update, here's why, and here's the manual command" — never a silent failure, never a partial write. <code>/human</code> itself is unaffected either way; the rewrite above still happened.</li>
+<li><code>python3 scripts/apply_update.py --dry-run</code> shows what would happen without changing anything.</li>
+<li>If the history of the official repository was rewritten, a git install cannot fast-forward. The update stops and prints the recovery commands. It never runs them. Show them to the user. Keep a backup branch first: <code>git branch backup-before-rewrite &amp;&amp; git reset --hard origin/main</code>.</li>
+</ul>
+<p><strong>If you installed before 2.1.0 (1.3.1 or earlier):</strong> your existing updater already points at "the latest GitHub release", so it will find and apply 2.1.0 the same way it always found releases — nothing extra to do. <strong>If you installed 2.0.0 specifically</strong>, that release shipped with no updater at all, so there is nothing on your disk to trigger the check; copy or symlink <code>skills/human</code> again from this repository to get it back.</p>
+<p><strong>Wikipedia notice.</strong> HumanTouch's patterns were informed by Wikipedia's "Signs of AI writing" page, read once, by hand, not kept in sync automatically. The same <code>check_update.py</code> run, using the same cache file and the same one-hour throttle, also asks Wikipedia's API for that page's current revision id — not its content — and compares it to the last one seen. If it changed, <code>/human</code> adds one line, in your language: that the source page changed, with its URL. That is the whole effect: a notice. Nothing is read from the page, nothing in <code>SKILL.md</code> changes on its own, and a person (currently: the maintainer) decides whether to look at the change, test anything worth incorporating against the existing cases, and publish it as a new version. Same fail-safe behavior as the code-update check: offline, Wikipedia down, or a malformed response just means no notice that time, and <code>/human</code> is unaffected either way.</p>
+<h2 id="usage">Usage</h2>
+<p>Type <code>/human</code> followed by the text where slash skills are supported, or ask the assistant directly to improve, edit safely around code, or review sources:</p>
+<pre class="text"><code>/human hey! so i finally finished the report, it was kind of a nightmare but i think it turned out pretty good.</code></pre>
+<p>You can also pass a path to a text file. The assistant reads the whole file every time (never a remembered version) and shows the rewrite in the reply. It does not overwrite the file; if you ask for a file, it writes a new one next to the original:</p>
+<pre class="text"><code>/human notes/draft-email.txt</code></pre>
+<p>With no text, <code>/human</code> asks for the text.</p>
+<p>Ask for an explanation of the changes by adding it to the request, for example <code>/human please list what you changed: &lt;text&gt;</code>.</p>
+<p>Choose a mode when useful:</p>
+<ul>
+<li><code>/human code-safe rewrite: &lt;text&gt;</code> edits the prose while keeping code blocks, inline code, commands, identifiers, URLs, and configuration values unchanged.</li>
+<li><code>/human source review: &lt;draft and references&gt;</code> checks claims against the references you provide and reports unsupported claims or citation gaps. It does not invent sources.</li>
+<li><code>/human plain: &lt;text&gt;</code> rewrites for readers who will use machine translation or read the language as a second language: one idea per sentence, common literal words, no idioms, the same term for the same thing, acronyms spelled out once. It keeps the language; it is not a translation.</li>
+</ul>
+<p>For copied material, HumanTouch can help you write an original explanation from your own understanding, retain quotations, and cite sources. It cannot make copied ideas original by rewording them.</p>
+<p>On ChatGPT or Gemini, use the matching custom-instructions/Gem setup in Install. On local Qwen, keep the prompt in the system message. This does not automatically configure every app on your device.</p>
+<h2 id="technical-modes-clean-metadata-and-audit">Technical modes: Clean, Metadata and Audit</h2>
+<p>Skill form only. These run Python scripts from <code>skills/human/scripts/</code> on your own machine. They need only Python 3.9 or newer and the standard library: nothing to install, no uploads. The only network use is the update check described below. They are written to be portable across macOS, Linux and Windows (use <code>py -3</code> or <code>python</code> where this page says <code>python3</code>) and handle text in any language and script; output is forced to UTF-8 so names and metadata in any language print correctly. The test suite has so far been run only on macOS with Python 3.15; Windows and Linux are untested. The only optional extra is <code>pdftotext</code> (poppler), used to extract PDF text. Without it, PDF cleaning is refused and nothing is written.</p>
+<p>Ask in the assistant:</p>
+<pre class="text"><code>/human clean notes.docx            # detect and remove invisible characters, new file notes.clean.docx
+/human clean: &lt;pasted text&gt;        # same for pasted text
+/human metadata photo.jpg          # inspect and explain; removal only after you say which blocks</code></pre>
+<p>or run the scripts yourself from <code>skills/human/</code>:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/text_clean.py scan  draft.txt            <span class="co"># report only</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/text_clean.py clean draft.txt            <span class="co"># writes draft.clean.txt</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/file_clean.py report.docx <span class="at">--scan</span>         <span class="co"># what would change in a file</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/file_clean.py report.docx                <span class="co"># writes report.clean.docx</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/metadata_inspect.py inspect photo.jpg    <span class="co"># read-only</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/metadata_inspect.py strip photo.jpg <span class="at">--only</span> exif,xmp           <span class="co"># dry run: prints the plan</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/metadata_inspect.py strip photo.jpg <span class="at">--only</span> exif,xmp <span class="at">--confirm</span> <span class="co"># writes photo.nometa.jpg</span></span></code></pre></div>
+<p><strong>What Clean does.</strong> Removes zero-width characters, soft hyphens, blank filler characters, hidden Unicode tag characters and control characters; replaces odd spaces and line separators with plain ones; removes direction marks and controls in left-to-right text. It keeps what is legitimate in context and reports it as kept: joiners inside emoji sequences and Persian or Indic scripts, direction marks inside right-to-left text, and the non-breaking spaces of French typography and digit grouping. After every run it proves that the visible characters are identical to the original and stops without writing if they are not. Code (fenced blocks and inline code in Markdown; <code>&lt;pre&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, tags, attributes and comments in HTML) is never modified, and hidden characters found there are reported.</p>
+<p><strong>File support, as actually implemented:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Clean</th>
+<th>Metadata inspect</th>
+<th>Metadata strip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TXT, Markdown</td>
+<td>yes (new file; Markdown code protected)</td>
+<td>n/a (no embedded fields)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td>text nodes only, rest byte-identical</td>
+<td><code>&lt;meta&gt;</code>, author link, comments</td>
+<td>meta-identity, meta-software, meta-social (whole <code>&lt;meta&gt;</code> tags; all other bytes stay the same)</td>
+</tr>
+<tr>
+<td>DOCX</td>
+<td>text runs of body, headers, footers, notes, comments; other package parts copied unchanged; refused if signed</td>
+<td>core/app/custom properties, reviewer names</td>
+<td>people, organization, descriptive fields (whole blocks)</td>
+</tr>
+<tr>
+<td>XLSX, PPTX</td>
+<td>no</td>
+<td>same property parser</td>
+<td>same</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>text extracted with <code>pdftotext</code> to a new <code>.txt</code> (layout lost, PDF not rewritten)</td>
+<td>Info dictionary, XMP, signatures, revisions</td>
+<td>info, xmp (new copy, same length; refused for encrypted files)</td>
+</tr>
+<tr>
+<td>JPEG</td>
+<td>no text layer</td>
+<td>EXIF (incl. GPS and serials), XMP, IPTC, comments, C2PA marker</td>
+<td>exif, xmp, iptc, comment (keeps pixels, colour profile and orientation)</td>
+</tr>
+<tr>
+<td>PNG</td>
+<td>no text layer</td>
+<td>text chunks, XMP, EXIF, timestamp, C2PA marker</td>
+<td>text, exif, time</td>
+</tr>
+<tr>
+<td>EPUB</td>
+<td>no</td>
+<td>OPF creator, contributor, publisher, rights, source, dates, tool values</td>
+<td>creator, publisher, rights, software, dates (the title, language and identifier stay; other ZIP parts stay the same)</td>
+</tr>
+<tr>
+<td>MP3</td>
+<td>no</td>
+<td>ID3v2 frames, ID3v1 tag</td>
+<td>id3v2, id3v1 (the audio frames stay the same)</td>
+</tr>
+<tr>
+<td>MP4, M4A, MOV</td>
+<td>no</td>
+<td><code>udta</code>, <code>ilst</code>, <code>moov/meta</code>, <code>uuid</code> atoms, C2PA atom</td>
+<td>udta (the atom becomes <code>free</code>; sizes and offsets stay the same)</td>
+</tr>
+<tr>
+<td>WebP</td>
+<td>no</td>
+<td>EXIF, XMP, C2PA marker</td>
+<td>no</td>
+</tr>
+<tr>
+<td>AVIF, HEIC</td>
+<td>no</td>
+<td>XMP packet, EXIF header and C2PA marker (marker search only)</td>
+<td>no</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td>no</td>
+<td>generator comments, Inkscape version, Dublin Core fields, XMP</td>
+<td>no</td>
+</tr>
+<tr>
+<td>ODT, ODS, ODP, ODG</td>
+<td>no</td>
+<td><code>meta.xml</code> fields, user-defined properties, signature parts</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td>refused</td>
+<td>marker search only (proves nothing about absence)</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rules the scripts enforce.</strong> The original is never modified or overwritten, and an existing output file is never replaced. <code>strip</code> is a dry run unless <code>--confirm</code> is given. C2PA content credentials and digital signatures are only detected, never validated and never removed; a file that has them is not stripped unless you add <code>--break-provenance</code>, and even then the credentials stay in the file and simply stop validating. This is for legitimate cleaning and privacy, not for disguising where content came from, and it says nothing about AI detectors.</p>
+<p><strong>Limits.</strong> Metadata inspection reports only what it parsed, and every report lists what was not checked (for example vendor MakerNote contents, images embedded inside documents, objects inside compressed PDF streams, signature validity). For a PDF, the report says: page content, embedded images, fonts and objects inside compressed object streams are not changed or checked. A clean report does not prove that a file has no hidden marks. Images are not OCR'd. Tracked-change author names in DOCX are reported but not rewritten. For MP4 files, the tool reports the fields in <code>moov/meta</code> (for example iPhone make, model and location) but it does not remove them. Blocks are removed whole, so a copyright line stored in them goes too.</p>
+<h2 id="what-the-skill-changes">What the skill changes</h2>
+<ul>
+<li><strong>Punctuation:</strong> replaces em dashes and stacked punctuation where a comma, period, colon, or parenthesis reads better. It keeps dashes that are part of the author's style or that mark ranges.</li>
+<li><strong>Filler and openers:</strong> removes phrases such as "In today's world", "It's important to note", and "Let's dive in".</li>
+<li><strong>Sequencing and transitions:</strong> removes "Firstly / Secondly / Finally" and stacks of "Moreover / Furthermore / Additionally", unless the logic needs one.</li>
+<li><strong>Conclusions:</strong> replaces a restatement of the introduction with a concrete point, or removes it.</li>
+<li><strong>Structure:</strong> removes headings, bullets, and bold from short text where a paragraph works better.</li>
+<li><strong>Vocabulary:</strong> replaces inflated words ("crucial", "pivotal", "robust", "seamless", "leverage", "delve") with plainer ones, and removes repeated adjectives and adverbs.</li>
+<li><strong>Rhythm:</strong> varies sentence and paragraph length in line with the content.</li>
+<li><strong>Register:</strong> adapts to context instead of using one style for everything. A WhatsApp message, an email, a business proposal, technical documentation, a social post, personal writing and a long-form article each get different treatment; see the context table in <code>skills/human/SKILL.md</code>.</li>
+<li><strong>Voice:</strong> keeps the author's person, sentence habits and any phrase that is clearly theirs, instead of replacing it with one generic "human" voice.</li>
+</ul>
+<p>It keeps the source language and regional spelling. It translates only when you ask for a translation, for example <code>/human translate to Romanian: &lt;text&gt;</code>.</p>
+<p>Supported: English, Spanish, French and Romanian (Spanish, French and Romanian each have their own extra language-specific notes; English uses the general rules directly). Other languages get the general rules only.</p>
+<p>See <a href="https://github.com/obywans/human-touch/blob/main/examples/before-after.md"><code>examples/before-after.md</code></a> for five before/after outputs, and <a href="https://github.com/obywans/human-touch/blob/main/examples/evaluation.md"><code>examples/evaluation.md</code></a> for nine more that cover chat, social, technical, business and personal writing across four languages, each with what should change and what must not.</p>
+<h2 id="what-it-does-not-guarantee">What it does NOT guarantee</h2>
+<ul>
+<li>It does not guarantee that the output is free of AI-generated traces, and it does not guarantee any result from any AI-detection system.</li>
+<li>It does not check facts. It keeps the facts that are in the input, and it does not verify them.</li>
+<li>It does not add evidence. If a claim is vague, the rewrite stays vague, and the <code>Notes:</code> line tells you so.</li>
+<li>It does not replace your judgment about the text. Read the rewrite before you send it.</li>
+</ul>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>Output depends on the underlying model and changes from run to run. The recorded examples show one run.</li>
+<li>Tested on English, Spanish, French and Romanian. Other languages may work, but they are not covered by the tests. The French and Romanian notes have not been reviewed by a native speaker.</li>
+<li>It cannot learn your personal voice from a few sentences. Each rewrite follows the register of the text you give it.</li>
+<li>It can remove a hedge or a qualifier that you meant. Check the rewrite where precision matters, such as legal, medical, or financial text.</li>
+<li>It does not know your audience unless the text tells it.</li>
+<li>Plain mode makes a text easier for translation tools to handle. It cannot control how a given tool translates a sentence, so check important translations.</li>
+<li>It can make a text's rhythm more uniform, not less, in some runs. <code>tests/style_report.py</code> on the recorded 1.1.0 outputs shows a few cases where sentence-length variety went down after rewriting, which is the opposite of the "allow short, medium and long sentences" rule. This is a known limitation, not something the checker catches.</li>
+<li>The "always on" instructions in <code>docs/always-on.md</code> are guidance the assistant follows, not a guarantee. Check important texts before you send them, the same as with <code>/human</code> itself.</li>
+</ul>
+<h2 id="tests">Tests</h2>
+<p>The tests check the behavior that matters: keeping the facts and the language, and removing the patterns. They do not measure how natural the text sounds, because that needs a human reader.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tests/check_outputs.py tests/recorded   <span class="co"># rewritten outputs: expect 21/21 pass</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tests/check_outputs.py tests/inputs     <span class="co"># original texts: expect failures where patterns exist</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tests/style_report.py                   <span class="co"># coarse report on sentence rhythm and voice convergence</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tests/test_update.py                    <span class="co"># auto-update logic: expect all tests to pass, no network used</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tests/test_check_outputs.py             <span class="co"># checker regression tests (Unicode normalization, clean failures)</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tests/test_style_report.py              <span class="co"># style_report.py regression test (empty vs. missing recorded file)</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tests/test_text_clean.py                <span class="co"># Text Cleaner: Unicode categories, context rules, many languages, CLI</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tests/test_file_clean.py                <span class="co"># File Cleaner: TXT/MD/HTML/DOCX/PDF, refusals, no overwrite</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tests/test_metadata.py                  <span class="co"># Metadata Inspector: EXIF/XMP/PNG/Office/PDF, consent gate, C2PA preserved</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tests/test_pdf_strip.py                <span class="co"># PDF metadata removal: Info, XMP, revisions, refusals, same length</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tests/test_real_structures.py          <span class="co"># JPEG, PNG and DOCX removal on real structures, exit codes 0, 1 and 2</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tests/test_media_strip.py              <span class="co"># EPUB, HTML, MP3 and MP4/M4A: inspect, strip, refusals, byte checks</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tests/make_examples.py <span class="at">--check</span>          <span class="co"># examples page matches the recorded outputs</span></span></code></pre></div>
+<ul>
+<li><p>Run <code>python3 -m unittest discover -s tests -q</code> to run all unit tests. The suite has 283 tests (counted on 2026-12-15 with version 3.6.0): 238 before 3.2.0, 18 from 3.2.0, one fewer in 3.2.1, 24 more up to 3.5.0, one more in 3.5.5 and three more in 3.6.0. The 3.0.0 text said 195 tests; the real number was 196.</p></li>
+<li><p><code>tests/inputs/</code> holds twenty-one representative texts: the ten from before, plus technical documentation, a social post, a WhatsApp message, a business proposal, a personal message, and a second technical text, across English, Spanish, French and Romanian. Five more (17 to 21) were added in 2.3.0 for failures reported for similar tools: numbers with their units and logic words, warning symbols, Spanish quotation marks, a Romanian honorific with an ambiguous first name, and Plain mode.</p></li>
+<li><p><code>tests/recorded/</code> holds the outputs of <code>/human</code> on those inputs, one run per case. Cases 05 and 17 to 21 were recorded with 2.3.0, the others with earlier versions.</p></li>
+<li><p><code>tests/expectations.json</code> lists, for each case, every claim of the source as a group of accepted forms (a claim survives if any form is present), the facts that must survive word for word, and the phrases that must not appear.</p></li>
+<li><p><code>tests/check_outputs.py</code> checks each output against those expectations. It ignores the <code>Notes:</code> line.</p></li>
+<li><p><code>tests/make_examples.py</code> builds <code>examples/before-after.md</code> from the first five cases, so the page shows the recorded text; <code>--check</code> fails if the page is out of date.</p></li>
+<li><p><code>tests/style_report.py</code> reports sentence-length patterns per case, and whether the outputs are, on average, more similar to each other than the inputs were. That is the closest thing here to checking "does everything end up sounding like the same person", and it is a coarse proxy, not a validated measure.</p></li>
+<li><p><code>tests/test_update.py</code> tests the auto-update system (see "Auto-update" above) against: the installed version equal to or behind the latest, GitHub being unreachable, GitHub returning something unusable, a failed update leaving files untouched, a git install from an official remote vs. a fork, a plain copy install, a symlinked install, a symlinked <em>individual file</em> being refused rather than silently replaced, and recovery after a failed attempt. Every network call is mocked, so it runs offline and never touches the real GitHub API.</p></li>
+<li><p><code>tests/test_check_outputs.py</code> and <code>tests/test_style_report.py</code> are regression tests for the test tooling itself, added after a review found real bugs in it (Unicode NFC/NFD handling in the checker; an empty recorded file being treated as real data in the style report).</p></li>
+<li><p><code>tests/test_pdf_strip.py</code> tests PDF metadata removal. It uses a PDF with nested parentheses, a hexadecimal string, an XMP packet and two revisions. It checks that the file length, the <code>startxref</code> value and the page stream do not change. It checks that an encrypted file and a compressed Info dictionary are refused. It checks that a signed file needs <code>--break-provenance</code>.</p></li>
+<li><p><code>tests/test_media_strip.py</code> tests EPUB, HTML, MP3 and MP4/M4A. It builds each file in memory. It checks that these items stay the same:</p>
+<ul>
+<li>the parts of an EPUB file</li>
+<li>the bytes of an HTML file</li>
+<li>the audio frames of an MP3 file</li>
+<li>the sizes and <code>stco</code> values of an MP4 file</li>
+</ul>
+<p>It also checks that the tool refuses damaged, encrypted and unsafe files.</p></li>
+<li><p><code>tests/test_real_structures.py</code> tests JPEG, PNG and DOCX removal on files with all the metadata blocks. It checks that the image data stays the same and that a DOCX comment part stays. It checks the exit codes.</p></li>
+<li><p><code>tests/test_text_clean.py</code>, <code>tests/test_file_clean.py</code> and <code>tests/test_metadata.py</code> test the technical modes. Sample files (JPEG with EXIF/GPS/XMP/IPTC/C2PA, PNG, DOCX, PDF) are assembled in memory by <code>tests/_fixtures.py</code>, so no binary files are stored. The PDF extraction test is skipped when <code>pdftotext</code> is not installed. They cover: each invisible-character category; the context rules that keep legitimate characters; a randomized check that visible text never changes; protected code; thirteen languages and scripts; Unicode and spaced file paths; DOCX packages staying byte-identical outside the text; the consent gate; C2PA and signatures preserved; image data, colour profile and orientation preserved; honest "not checked" reporting; and clean failures on corrupt, truncated, oversized or unsupported input.</p></li>
+</ul>
+<p>The checker verifies the claims and facts it was told to look for. It does not read the whole text on its own, so a dropped claim is caught only if it is listed. It does not judge quality, and a passing result does not mean a text is good. Read the output yourself.</p>
+<h2 id="credits">Credits</h2>
+<p>HumanTouch is written by Obywans and Leonardo.</p>
+<p>Contact: (contact through GitHub issues)</p>
+<p>The Audit mode incorporates and adapts detection tables and rules from <strong>Watermarks Remover</strong> by <strong>Guillaume Meyer</strong> and contributors, MIT licence: <a href="https://github.com/guillaumemeyer/watermarks-remover">https://github.com/guillaumemeyer/watermarks-remover</a>. HumanTouch is not the author of that work; it adapts the detection part so that one plugin covers writing, cleaning, metadata and audit.</p>
+<p>Since 3.4.0, the lists of AI-tool names and AI labels come from the same project and from its fork <strong>claude-watermark-remover</strong> by <strong>haidrrrry</strong> and contributors, MIT licence: <a href="https://github.com/haidrrrry/claude-watermark-remover">https://github.com/haidrrrry/claude-watermark-remover</a>. Thank you to both authors. HumanTouch uses the detection part only. The full notices and the list of what was taken, changed and left out are in <a href="https://github.com/obywans/human-touch/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
+<h2 id="repository-layout">Repository layout</h2>
+<pre class="text"><code>plugin.json                       portable ChatGPT/Codex plugin manifest
+mcp/human_touch_mcp.py            MCP server (stdio, read-only tools)
+tools/build_packages.py           builds dist/human-skill.zip and dist/human-touch.mcpb
+install.sh, install.ps1           installers for macOS/Linux and Windows
+.github/workflows/tests.yml       tests on Ubuntu, macOS (Intel), Windows
+.github/workflows/tests-macos-arm-weekly.yml   weekly tests on macOS arm64
+skills/human/SKILL.md             the slash-command skill
+skills/human/VERSION              local package version, read by the update scripts
+skills/human/scripts/             MODOS_TECNICOS.md and ACTUALIZAR.md (read on demand); check_update.py, apply_update.py, _update_lib.py (updater); text_clean.py, file_clean.py,
+                                  metadata_inspect.py, watermark_audit.py with their libraries _clean_lib.py, _meta_lib.py, _audit_lib.py (skill form only)
+adapters/                         shared prompt, ChatGPT, Gemini, and local Qwen instructions (no update mechanism)
+docs/always-on.md                 instructions block to apply the same rules every reply, in a session or project
+examples/before-after.md          before and after outputs
+examples/evaluation.md            nine cases with what should and must not change
+tests/                            inputs, recorded outputs, expectations, checker, examples-page generator, style report, update tests, technical-mode tests
+README.md, CHANGELOG.md, LICENSE, THIRD_PARTY_NOTICES.md, .gitignore</code></pre>
+<h2 id="license">License</h2>
+<p>MIT. See <a href="https://github.com/obywans/human-touch/blob/main/LICENSE">LICENSE</a>. Third-party code: see <a href="https://github.com/obywans/human-touch/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
+
+</article></div></main>
+<footer>Licence: MIT License. Source and issues: <a href="https://github.com/obywans/human-touch">github.com/obywans/human-touch</a>. Published by <a href="https://github.com/obywans">obywans</a>.</footer>
+</body></html>
