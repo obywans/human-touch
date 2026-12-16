@@ -10,15 +10,7 @@
 
 **Can I use it?** Yes, if you already use an AI assistant. The project page shows how to add it.
 
-**En palabras sencillas (español):** Instrucciones de escritura para asistentes de IA como ChatGPT, Claude y Gemini. Le das un texto. Lo deja más claro y quita las frases vacías, pero conserva cada dato y tu propia voz. En la versión skill, también quita caracteres invisibles de un texto y muestra qué datos ocultos lleva un archivo, por ejemplo los datos de la cámara en una foto.
-
-**Para quién:** Cualquier persona que escribe con ayuda de un asistente de IA.
-
-**¿Puedo usarlo?** Sí, si ya usas un asistente de IA. La página del proyecto explica cómo añadirlo.
-
 New to these words? A short glossary (repository, open source, plugin, Docker and more) is on https://obywans.github.io/
-
-¿No conoces estas palabras? Hay un glosario corto (repositorio, código abierto, plugin, Docker y más) en https://obywans.github.io/
 
 HumanTouch is a set of writing instructions you can run in any AI assistant — it is not tied to one product. However you run it, it does the same three things to the text you give it (the skill form adds two local technical operations, listed after them):
 
