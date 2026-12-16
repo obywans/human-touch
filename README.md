@@ -12,10 +12,10 @@
 
 New to these words? A short glossary (repository, open source, plugin, Docker and more) is on https://obywans.github.io/
 
-HumanTouch is a set of writing instructions you can run in any AI assistant — it is not tied to one product. However you run it, it does the same three things to the text you give it (the skill form adds two local technical operations, listed after them):
+HumanTouch is a set of writing instructions you can run in any AI assistant. It is not tied to one product. However you run it, it does the same three things to the text you give it (the skill form adds two local technical operations, listed after them):
 
 - **Rewrite** (the default): makes the writing clearer, more varied, and free of filler and formulaic patterns, while keeping every fact, claim, name, date, and the author's own voice exactly as given. You can give a sample of your own writing to match, and when a text is generic because details are missing, it asks you up to three questions instead of inventing answers.
-- **Code-safe rewrite**: the same, but for text mixed with code — fenced code blocks, inline code, commands, identifiers, URLs, and configuration values are left byte-for-byte untouched.
+- **Code-safe rewrite**: the same, but for text mixed with code: fenced code blocks, inline code, commands, identifiers, URLs, and configuration values are left byte-for-byte untouched.
 - **Source review**: checks a draft's claims against sources you supply, flags unsupported claims and missing or mismatched citations, and never invents a reference.
 
 In the skill form, three further, separate operations run local scripts (see "Technical modes: Clean, Metadata and Audit"):
@@ -30,7 +30,7 @@ In the skill form, three further, separate operations run local scripts (see "Te
 
 ## One set of rules, several hosts
 
-The writing rules and modes live in `skills/human/SKILL.md` for the skill form; the same rules in host-neutral form live in `adapters/shared/CORE-PROMPT.md`. Neither needs an MCP server or any other external service; both are instructions only, and whichever assistant you run them in does the actual writing. Only the skill form (`skills/human/`) can check its own version and, with your consent, update itself — see "Auto-update" below. The portable adapters below are plain text you paste into another assistant; they cannot run scripts, so they have no update mechanism and never will — update them by pasting in a newer version yourself.
+The writing rules and modes live in `skills/human/SKILL.md` for the skill form; the same rules in host-neutral form live in `adapters/shared/CORE-PROMPT.md`. Neither needs an MCP server or any other external service; both are instructions only, and whichever assistant you run them in does the actual writing. Only the skill form (`skills/human/`) can check its own version and, with your consent, update itself (see "Auto-update" below). The portable adapters below are plain text you paste into another assistant; they cannot run scripts, so they have no update mechanism and never will. Update them by pasting in a newer version yourself.
 
 See [Install](#install) for every host.
 
@@ -128,30 +128,30 @@ If `~/.human-touch` does not exist, run the clone command from the Install secti
 
 ## Auto-update (skill form only)
 
-This section applies to the skill form installed at `skills/human/`. The portable adapters have no update mechanism — see above.
+This section applies to the skill form installed at `skills/human/`. The portable adapters have no update mechanism (see above).
 
 Once installed, `/human` checks whether a newer version exists, and asks you, in your own language, before doing anything about it.
 
 **How it works:** the first thing `/human` does is run `scripts/check_update.py`, which compares your installed version (`skills/human/VERSION`) against [the latest GitHub release](https://github.com/obywans/human-touch/releases/latest). To avoid hitting GitHub on every single use, it caches the result in `~/.cache/human-touch/update-state.json` and only checks again after about one hour.
 
-If a newer version exists, the rewrite is delivered exactly as normal, and only afterward — never before, never in the middle — does `/human` add one line asking, in the language you wrote to it in, whether you want to update now. Nothing is applied unless you answer yes. If you do, `scripts/apply_update.py` runs and reports whether it actually succeeded; if you say no, or don't answer, nothing happens and it won't ask again that session.
+If a newer version exists, the rewrite is delivered exactly as normal, and only afterward (never before, never in the middle) does `/human` add one line asking, in the language you wrote to it in, whether you want to update now. Nothing is applied unless you answer yes. If you do, `scripts/apply_update.py` runs and reports whether it actually succeeded; if you say no, or don't answer, nothing happens and it won't ask again that session.
 
 **Old plugin and package installs.** For an old plugin install, the check prints the installed and the latest version. The skill tells you to move to the skill folder. See "Move from the plugin route". It never writes in the plugin folders. For a package install, the skill gives a notice and the link, and does not claim to update itself.
 
-**What "update" means here:** only the files in `skills/human/` (mainly `SKILL.md` and `VERSION`) are replaced with the new release's versions. Nothing downloaded is ever executed as code — a copy-mode update downloads a release source archive from GitHub and copies specific files out of it; a git-mode update runs a fast-forward-only `git pull`-equivalent, which git itself refuses if your copy has local changes or has diverged.
+**What "update" means here:** only the files in `skills/human/` (mainly `SKILL.md` and `VERSION`) are replaced with the new release's versions. Nothing downloaded is ever executed as code: a copy-mode update downloads a release source archive from GitHub and copies specific files out of it; a git-mode update runs a fast-forward-only `git pull`-equivalent, which git itself refuses if your copy has local changes or has diverged.
 
 **Safety, in order:**
-- Every request goes to the fixed, hardcoded `github.com/obywans/human-touch` API endpoint — never a URL from a file, argument, or anything downloaded.
+- Every request goes to the fixed, hardcoded `github.com/obywans/human-touch` API endpoint, never a URL from a file, argument, or anything downloaded.
 - If you installed via `git clone`/`ln -s`, it checks `git remote get-url origin` actually points at the official repo before touching anything. A fork is left alone, with instructions to update it yourself.
 - If you installed via a plain copy (`cp -R`), it still works: version detection and the update itself use the files on disk, not git.
-- Any uncommitted local edits to a git install stop the update — it will not overwrite your changes.
-- Any problem at all (offline, GitHub down, a malformed response, a permission error, a fork, local edits) leaves every file exactly as it was and is reported as "could not update, here's why, and here's the manual command" — never a silent failure, never a partial write. `/human` itself is unaffected either way; the rewrite above still happened.
+- Any uncommitted local edits to a git install stop the update. It will not overwrite your changes.
+- Any problem at all (offline, GitHub down, a malformed response, a permission error, a fork, local edits) leaves every file exactly as it was and is reported as "could not update, here's why, and here's the manual command" (never a silent failure, never a partial write). `/human` itself is unaffected either way; the rewrite above still happened.
 - `python3 scripts/apply_update.py --dry-run` shows what would happen without changing anything.
 - If the history of the official repository was rewritten, a git install cannot fast-forward. The update stops and prints the recovery commands. It never runs them. Show them to the user. Keep a backup branch first: `git branch backup-before-rewrite && git reset --hard origin/main`.
 
-**If you installed before 2.1.0 (1.3.1 or earlier):** your existing updater already points at "the latest GitHub release", so it will find and apply 2.1.0 the same way it always found releases — nothing extra to do. **If you installed 2.0.0 specifically**, that release shipped with no updater at all, so there is nothing on your disk to trigger the check; copy or symlink `skills/human` again from this repository to get it back.
+**If you installed before 2.1.0 (1.3.1 or earlier):** your existing updater already points at "the latest GitHub release", so it will find and apply 2.1.0 the same way it always found releases: nothing extra to do. **If you installed 2.0.0 specifically**, that release shipped with no updater at all, so there is nothing on your disk to trigger the check; copy or symlink `skills/human` again from this repository to get it back.
 
-**Wikipedia notice.** HumanTouch's patterns were informed by Wikipedia's "Signs of AI writing" page, read once, by hand, not kept in sync automatically. The same `check_update.py` run, using the same cache file and the same one-hour throttle, also asks Wikipedia's API for that page's current revision id — not its content — and compares it to the last one seen. If it changed, `/human` adds one line, in your language: that the source page changed, with its URL. That is the whole effect: a notice. Nothing is read from the page, nothing in `SKILL.md` changes on its own, and a person (currently: the maintainer) decides whether to look at the change, test anything worth incorporating against the existing cases, and publish it as a new version. Same fail-safe behavior as the code-update check: offline, Wikipedia down, or a malformed response just means no notice that time, and `/human` is unaffected either way.
+**Wikipedia notice.** HumanTouch's patterns were informed by Wikipedia's "Signs of AI writing" page, read once, by hand, not kept in sync automatically. The same `check_update.py` run, using the same cache file and the same one-hour throttle, also asks Wikipedia's API for that page's current revision id (not its content) and compares it to the last one seen. If it changed, `/human` adds one line, in your language: that the source page changed, with its URL. That is the whole effect: a notice. Nothing is read from the page, nothing in `SKILL.md` changes on its own, and a person (currently: the maintainer) decides whether to look at the change, test anything worth incorporating against the existing cases, and publish it as a new version. Same fail-safe behavior as the code-update check: offline, Wikipedia down, or a malformed response just means no notice that time, and `/human` is unaffected either way.
 
 ## Usage
 
