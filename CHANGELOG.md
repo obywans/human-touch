@@ -2,6 +2,16 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.6.1 (2026-12-17)
+
+### Changed
+- No rule changes. `SKILL.md`, the scripts and the portable prompts are the same as in 3.6.0. Only the version number and this entry change.
+- The rules were checked against Wikipedia revision 1392052166 of "Signs of AI writing" (17 December 2026). The base was revision 1391698048 (3.5.5). Nothing needs to be added: the visible changes are small wording edits (made-up shortcuts, "press release-like") and one search link.
+- That revision adds a section, "Avoidance of penguin comparisons". The section sits in a block hidden with `font-size: 0` and `opacity: 0`, and the edit summary says "take that, humanizers". A reader of the page cannot see it. It is hidden text aimed at tools like this one, not a sign of AI writing that anyone has shown, so the rules do not use it.
+
+### Notes
+- The suite still has 283 tests.
+
 ## 3.6.0 (2026-12-15)
 
 ### Added
