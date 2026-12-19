@@ -2,6 +2,15 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.6.3 (2026-12-19)
+
+### Changed
+- No rule changes. `SKILL.md`, the scripts and the portable prompts are the same as in 3.6.2. Only the version number and this entry change.
+- The rules were checked against Wikipedia revision 1392402944 of "Signs of AI writing" (19 December 2026). The base was revision 1392334373 (3.6.2). The page adds one sign: citations that link to the home page of a website instead of to the cited page. It also changes one word ("assume to lead to" becomes "suggest"). The new sign concerns reference lists, which Rewrite does not handle, so no rule changes. Source review already tells the user to check each citation against its source.
+
+### Notes
+- The suite still has 283 tests.
+
 ## 3.6.2 (2026-12-19)
 
 ### Changed
