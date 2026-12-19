@@ -2,6 +2,15 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.6.2 (2026-12-19)
+
+### Changed
+- No rule changes. `SKILL.md`, the scripts and the portable prompts are the same as in 3.6.1. Only the version number and this entry change.
+- The rules were checked against Wikipedia revision 1392334373 of "Signs of AI writing" (19 December 2026). The base was revision 1392052166 (3.6.1). The only change is one new link in the "External links" section: an AI detector comparison from the Wiki Education Dashboard. It adds no sign of AI writing, so no rule needs to change.
+
+### Notes
+- The suite still has 283 tests.
+
 ## 3.6.1 (2026-12-17)
 
 ### Changed
