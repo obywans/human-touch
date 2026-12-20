@@ -2,6 +2,15 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.6.4 (2026-12-20)
+
+### Changed
+- No rule changes. `SKILL.md`, the scripts and the portable prompts are the same as in 3.6.3. Only the version number and this entry change.
+- The rules were checked against Wikipedia revision 1392426140 of "Signs of AI writing" (19 December 2026). The base was revision 1392402944 (3.6.3). The page adds one line under "Ineffective indicators": identical paragraphs in multiple articles, which are more likely pasted or transcluded boilerplate. The page itself lists this as an ineffective indicator and it concerns cross-article page history, not the style of one text, so no rule changes.
+
+### Notes
+- The suite still has 283 tests.
+
 ## 3.6.3 (2026-12-19)
 
 ### Changed
