@@ -2,6 +2,14 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.6.6 (2026-12-22)
+
+### Fixed
+- Aligned `skills/human/VERSION`, `README.md` and `plugin.json` with the released version. Version 3.6.5 changed `plugin.json` and this file but left the other version sources at 3.6.4, so the consistency test failed.
+
+### Notes
+- No rule changes. `SKILL.md`, the scripts and the portable prompts are unchanged.
+
 ## 3.6.5 (2026-12-22)
 
 ### Changed
