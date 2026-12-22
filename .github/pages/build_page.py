@@ -15,13 +15,15 @@ out = sys.argv[1]
 
 CSS = """:root{--bg:#f7f8fa;--card:#fff;--ink:#1d2733;--mut:#5b6b7b;--acc:#1f6feb;--line:#dde3ea;--code:#eef1f5}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1621;--card:#16212e;--ink:#e6edf3;--mut:#9fb0c0;--acc:#58a6ff;--line:#26384a;--code:#0b121b}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
 a{color:var(--acc)}header{background:linear-gradient(135deg,#0f2b46,#1f4e79);color:#fff;padding:56px 20px 44px}
 .wrap{max-width:860px;margin:0 auto}h1.t{margin:0 0 8px;font-size:2.2rem}.tag{margin:0 0 22px;font-size:1.1rem;opacity:.9}
 .btn{display:inline-block;margin:0 10px 10px 0;padding:10px 18px;border-radius:6px;background:#fff;color:#0f2b46;text-decoration:none;font-weight:600}
 .btn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
 main{padding:28px 20px 40px}article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 28px 24px}
-article img{max-width:100%;height:auto}pre,code{background:var(--code);border-radius:4px}code{padding:2px 5px;font-size:.92em}pre{padding:14px;overflow:auto}pre code{padding:0}
+article img{max-width:100%;height:auto}pre,code{background:var(--code);border-radius:4px}
+code{padding:2px 5px;font-size:.92em}pre{padding:14px;overflow:auto}pre code{padding:0}
 table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
 h2,h3{margin-top:1.8em}blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--acc);color:var(--mut)}
 footer{max-width:860px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.9rem}
@@ -73,11 +75,14 @@ page = f"""<!DOCTYPE html>
 {CSS}
 </style></head><body>
 <header><div class="wrap"><h1 class="t">{esc(title)}</h1><p class="tag">{esc(desc)}</p>
-<a class="btn" href="https://github.com/obywans/{name}">View on GitHub</a>{rel_btn}<a class="btn alt" href="https://obywans.github.io/">All projects</a></div></header>
+<a class="btn" href="https://github.com/obywans/{name}">View on GitHub</a>{rel_btn}
+<a class="btn alt" href="https://obywans.github.io/">All projects</a></div></header>
 <main><div class="wrap"><article>
 {body}
 </article></div></main>
-<footer>{lic_txt}Source and issues: <a href="https://github.com/obywans/{name}">github.com/obywans/{name}</a>. Published by <a href="https://github.com/obywans">obywans</a>.</footer>
+<footer>{lic_txt}Source and issues:
+<a href="https://github.com/obywans/{name}">github.com/obywans/{name}</a>.
+Published by <a href="https://github.com/obywans">obywans</a>.</footer>
 </body></html>
 """
 with open(out, "w", encoding="utf-8") as f:
