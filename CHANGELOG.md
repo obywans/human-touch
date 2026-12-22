@@ -2,6 +2,11 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.6.7 (2026-12-22)
+
+### Fixed
+- README: the CI description now lists Python 3.14, the note that said Windows and Linux were untested is gone, and the test count is current. Rules, scripts and prompts do not change.
+
 ## 3.6.6 (2026-12-22)
 
 ### Fixed
