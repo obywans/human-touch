@@ -2,6 +2,11 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.6.5 (2026-12-22)
+
+### Changed
+- No rule changes. `SKILL.md`, the scripts and the portable prompts are the same as in 3.6.4. Fix Pages generator line lengths. Only the version number and this entry change.
+
 ## 3.6.4 (2026-12-20)
 
 ### Changed
