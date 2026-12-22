@@ -104,7 +104,7 @@ You can also build `dist/human-touch.mcpb` with `python3 tools/build_packages.py
 
 ### Continuous integration
 
-The workflow `.github/workflows/tests.yml` runs all tests on Ubuntu 24.04, macOS 15 on Intel and Windows, on every push. It uses Python 3.9, 3.10, 3.12 and 3.13. It also tests `install.ps1` on Windows. A separate workflow, `.github/workflows/tests-macos-arm-weekly.yml`, runs the same tests on macOS 15 on arm64 once a week, because GitHub often has no free macOS arm64 runner.
+The workflow `.github/workflows/tests.yml` runs all tests on Ubuntu 24.04, macOS 15 on Intel and Windows, on every push. It uses Python 3.9, 3.10, 3.12, 3.13 and 3.14. It also tests `install.ps1` on Windows. A separate workflow, `.github/workflows/tests-macos-arm-weekly.yml`, runs the same tests on macOS 15 on arm64 once a week, because GitHub often has no free macOS arm64 runner.
 
 ### Routes
 
@@ -183,7 +183,7 @@ On ChatGPT or Gemini, use the matching custom-instructions/Gem setup in Install.
 
 ## Technical modes: Clean, Metadata and Audit
 
-Skill form only. These run Python scripts from `skills/human/scripts/` on your own machine. They need only Python 3.9 or newer and the standard library: nothing to install, no uploads. The only network use is the update check described below. They are written to be portable across macOS, Linux and Windows (use `py -3` or `python` where this page says `python3`) and handle text in any language and script; output is forced to UTF-8 so names and metadata in any language print correctly. The test suite has so far been run only on macOS with Python 3.15; Windows and Linux are untested. The only optional extra is `pdftotext` (poppler), used to extract PDF text. Without it, PDF cleaning is refused and nothing is written.
+Skill form only. These run Python scripts from `skills/human/scripts/` on your own machine. They need only Python 3.9 or newer and the standard library: nothing to install, no uploads. The only network use is the update check described below. They are written to be portable across macOS, Linux and Windows (use `py -3` or `python` where this page says `python3`) and handle text in any language and script; output is forced to UTF-8 so names and metadata in any language print correctly. CI runs the test suite on Ubuntu, macOS and Windows (see [Continuous integration](#continuous-integration)). The only optional extra is `pdftotext` (poppler), used to extract PDF text. Without it, PDF cleaning is refused and nothing is written.
 
 Ask in the assistant:
 
@@ -287,7 +287,7 @@ python3 tests/test_media_strip.py              # EPUB, HTML, MP3 and MP4/M4A: in
 python3 tests/make_examples.py --check          # examples page matches the recorded outputs
 ```
 
-- Run `python3 -m unittest discover -s tests -q` to run all unit tests. The suite has 283 tests (counted on 2026-12-20 with version 3.6.4): 238 before 3.2.0, 18 from 3.2.0, one fewer in 3.2.1, 24 more up to 3.5.0, one more in 3.5.5 three more in 3.6.0 and none in 3.6.1, 3.6.2, 3.6.3 or 3.6.4. The 3.0.0 text said 195 tests; the real number was 196.
+- Run `python3 -m unittest discover -s tests -q` to run all unit tests. The suite has 283 tests (counted on 2026-12-22 with version 3.6.6): 238 before 3.2.0, 18 from 3.2.0, one fewer in 3.2.1, 24 more up to 3.5.0, one more in 3.5.5 three more in 3.6.0 and none in 3.6.1 to 3.6.6. The 3.0.0 text said 195 tests; the real number was 196.
 - `tests/inputs/` holds twenty-one representative texts: the ten from before, plus technical documentation, a social post, a WhatsApp message, a business proposal, a personal message, and a second technical text, across English, Spanish, French and Romanian. Five more (17 to 21) were added in 2.3.0 for failures reported for similar tools: numbers with their units and logic words, warning symbols, Spanish quotation marks, a Romanian honorific with an ambiguous first name, and Plain mode.
 - `tests/recorded/` holds the outputs of `/human` on those inputs, one run per case. Cases 05 and 17 to 21 were recorded with 2.3.0, the others with earlier versions.
 - `tests/expectations.json` lists, for each case, every claim of the source as a group of accepted forms (a claim survives if any form is present), the facts that must survive word for word, and the phrases that must not appear.
