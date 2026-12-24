@@ -2,6 +2,20 @@
 
 Every correction is recorded here, starting with 1.0.1. Each version is tagged in git and published as a GitHub release.
 
+## 3.6.8 (2026-12-24)
+
+### Changed
+- `SKILL.md`, inflated vocabulary: the words "prioritize", "dependable", "universally", "quietly" and "steady" are no longer in the list. Wikipedia hid its GPT-6 word list on 23 December 2026, because the cited source does not contain those words. `/human` no longer treats these five words as signs of generated text.
+- "multifaceted" stays. It was in the hidden list, but the page also names it in a different section. It moves to the general list.
+- The rules were checked against Wikipedia revision 1392986660 of "Signs of AI writing" (23 December 2026). The base was revision 1392426140 (3.6.4).
+
+### Notes
+- The rule about text with only commas and periods stays. The section about em dashes still describes that sign, but the page marks the statement "citation needed".
+- The page now marks the examples about undue significance as outdated. The rule "Puffed-up significance" does not change.
+- The other changes on the page are links, small wording edits and hidden text. They add no rule.
+- The portable prompts for ChatGPT, Gemini and local Qwen do not contain the five words, so they do not change. The scripts do not change.
+- The suite still has 283 tests.
+
 ## 3.6.7 (2026-12-22)
 
 ### Fixed
