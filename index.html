@@ -2,9 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HumanTouch | obywans</title>
 <meta name="description" content="HumanTouch (/human) v3.6.8: writing-quality skill for Claude Code, Codex, Gemini CLI, ChatGPT and local models. Natural rewrite, code-safe edits, plain mode, source review, Unicode cleaning, metadata, watermark audit. Updated December 2026 by Obywans, S.O.F.I.A and Leonardo.">
+<link rel="canonical" href="https://obywans.github.io/human-touch/"><link rel="icon" href="https://obywans.github.io/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:url" content="https://obywans.github.io/human-touch/"><meta property="og:image" content="https://obywans.github.io/img/human-touch.jpg">
 <meta property="og:title" content="HumanTouch"><meta property="og:description" content="HumanTouch (/human) v3.6.8: writing-quality skill for Claude Code, Codex, Gemini CLI, ChatGPT and local models. Natural rewrite, code-safe edits, plain mode, source review, Unicode cleaning, metadata, watermark audit. Updated December 2026 by Obywans, S.O.F.I.A and Leonardo.">
 <style>
-:root{--bg:#f7f8fa;--card:#fff;--ink:#1d2733;--mut:#5b6b7b;--acc:#1f6feb;--line:#dde3ea;--code:#eef1f5}
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1d2733;--mut:#5b6b7b;--acc:#1a5fd0;--line:#dde3ea;--code:#eef1f5}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1621;--card:#16212e;--ink:#e6edf3;--mut:#9fb0c0;--acc:#58a6ff;--line:#26384a;--code:#0b121b}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
 font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
@@ -13,12 +15,12 @@ a{color:var(--acc)}header{background:linear-gradient(135deg,#0f2b46,#1f4e79);col
 .btn{display:inline-block;margin:0 10px 10px 0;padding:10px 18px;border-radius:6px;background:#fff;color:#0f2b46;text-decoration:none;font-weight:600}
 .btn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
 main{padding:28px 20px 40px}article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 28px 24px}
-article img{max-width:100%;height:auto}pre,code{background:var(--code);border-radius:4px}
+article{overflow-wrap:anywhere}pre,table{overflow-wrap:normal}article img{max-width:100%;height:auto}pre,code{background:var(--code);border-radius:4px}
 code{padding:2px 5px;font-size:.92em}pre{padding:14px;overflow:auto}pre code{padding:0}
-table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.scroll{overflow:auto;max-width:100%;margin:1em 0}table{border-collapse:collapse}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
 h2,h3{margin-top:1.8em}blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--acc);color:var(--mut)}
 footer{max-width:860px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.9rem}
-a:focus-visible,.btn:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+a:focus-visible,pre:focus-visible,.scroll:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
 </style></head><body>
 <header><div class="wrap"><h1 class="t">HumanTouch</h1><p class="tag">HumanTouch (/human) v3.6.8: writing-quality skill for Claude Code, Codex, Gemini CLI, ChatGPT and local models. Natural rewrite, code-safe edits, plain mode, source review, Unicode cleaning, metadata, watermark audit. Updated December 2026 by Obywans, S.O.F.I.A and Leonardo.</p>
 <a class="btn" href="https://github.com/obywans/human-touch">View on GitHub</a><a class="btn alt" href="https://github.com/obywans/human-touch/releases/latest">Latest release</a>
@@ -63,7 +65,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
 <p><strong>Update.</strong> Each time you run <code>/human</code>, the skill checks for a new version first. The check contacts GitHub at most once in an hour. If a new version exists, <code>/human</code> asks you after the answer. You can also run <code>git -C ~/.human-touch pull</code>.</p>
 <p><strong>Package routes.</strong> The files <code>human-skill.zip</code> (claude.ai) and <code>human-touch.mcpb</code> (Claude Desktop) cannot update themselves. The skill tells you the new version number and the release link. Download the new file from the release page and upload or install it again.</p>
 <h3 id="hosts">Hosts</h3>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>Host</th>
@@ -134,7 +136,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
 <td>No</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Text-only hosts get the writing rules only. They do not get Clean, Metadata or Audit. No phone app runs local scripts.</p>
 <p>ChatGPT has two texts. The short text fits the 1,500-character field "Customize ChatGPT", so it has fewer rules. The full text has the same rules as the Gemini and local prompts. Use the full text where the field accepts it, for example in a Project or a Custom GPT.</p>
 <p><strong>Help us test.</strong> The maintainer tested only the rows marked "Yes". Please test your host and your system. Then open an issue at <a href="https://github.com/obywans/human-touch/issues">https://github.com/obywans/human-touch/issues</a>. Write your operating system, your host, and the result.</p>
@@ -148,7 +150,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
 <h3 id="continuous-integration">Continuous integration</h3>
 <p>The workflow <code>.github/workflows/tests.yml</code> runs all tests on Ubuntu 24.04, macOS 15 on Intel and Windows, on every push. It uses Python 3.9, 3.10, 3.12, 3.13 and 3.14. It also tests <code>install.ps1</code> on Windows. A separate workflow, <code>.github/workflows/tests-macos-arm-weekly.yml</code>, runs the same tests on macOS 15 on arm64 once a week, because GitHub often has no free macOS arm64 runner.</p>
 <h3 id="routes">Routes</h3>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>Route</th>
@@ -178,7 +180,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
 <td>No update check exists. Copy the new text from <code>adapters/</code> and paste it again.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="move-from-the-plugin-route">Move from the plugin route</h3>
 <p>Did you install HumanTouch as a Claude Code plugin (versions 2.4.0 to 2.5.1 or 3.2.0)? No plugin update reaches version 3.x. Run these two commands:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> plugin uninstall human-touch@human-touch</span>
@@ -234,7 +236,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/metadata_inspect.py strip photo.jpg <span class="at">--only</span> exif,xmp <span class="at">--confirm</span> <span class="co"># writes photo.nometa.jpg</span></span></code></pre></div>
 <p><strong>What Clean does.</strong> Removes zero-width characters, soft hyphens, blank filler characters, hidden Unicode tag characters and control characters; replaces odd spaces and line separators with plain ones; removes direction marks and controls in left-to-right text. It keeps what is legitimate in context and reports it as kept: joiners inside emoji sequences and Persian or Indic scripts, direction marks inside right-to-left text, and the non-breaking spaces of French typography and digit grouping. After every run it proves that the visible characters are identical to the original and stops without writing if they are not. Code (fenced blocks and inline code in Markdown; <code>&lt;pre&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, tags, attributes and comments in HTML) is never modified, and hidden characters found there are reported.</p>
 <p><strong>File support, as actually implemented:</strong></p>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>Format</th>
@@ -335,7 +337,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
 <td>no</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Rules the scripts enforce.</strong> The original is never modified or overwritten, and an existing output file is never replaced. <code>strip</code> is a dry run unless <code>--confirm</code> is given. C2PA content credentials and digital signatures are only detected, never validated and never removed; a file that has them is not stripped unless you add <code>--break-provenance</code>, and even then the credentials stay in the file and simply stop validating. This is for legitimate cleaning and privacy, not for disguising where content came from, and it says nothing about AI detectors.</p>
 <p><strong>Limits.</strong> Metadata inspection reports only what it parsed, and every report lists what was not checked (for example vendor MakerNote contents, images embedded inside documents, objects inside compressed PDF streams, signature validity). For a PDF, the report says: page content, embedded images, fonts and objects inside compressed object streams are not changed or checked. A clean report does not prove that a file has no hidden marks. Images are not OCR'd. Tracked-change author names in DOCX are reported but not rewritten. For MP4 files, the tool reports the fields in <code>moov/meta</code> (for example iPhone make, model and location) but it does not remove them. Blocks are removed whole, so a copyright line stored in them goes too.</p>
 <h2 id="what-the-skill-changes">What the skill changes</h2>
@@ -438,4 +440,7 @@ README.md, CHANGELOG.md, LICENSE, THIRD_PARTY_NOTICES.md, .gitignore</code></pre
 <footer>Licence: MIT License. Source and issues:
 <a href="https://github.com/obywans/human-touch">github.com/obywans/human-touch</a>.
 Published by <a href="https://github.com/obywans">obywans</a>.</footer>
+<script>function stops(){document.querySelectorAll("pre,.scroll").forEach(function(e){
+if(e.scrollWidth>e.clientWidth)e.tabIndex=0;else e.removeAttribute("tabindex")})}
+stops();addEventListener("resize",stops);addEventListener("load",stops)</script>
 </body></html>
